@@ -31,6 +31,7 @@ export interface CreateRepoRequest {
   name?: string;
   description?: string;
   clone_branch?: string;
+  generation_mode?: 'deep' | 'light';
 }
 
 export interface Task {

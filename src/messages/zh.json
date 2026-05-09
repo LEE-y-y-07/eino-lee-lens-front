@@ -2,7 +2,7 @@
   "Brand": {
     "name": "LeeLens",
     "tagline": "代码仓库的透视镜",
-    "description": "LeeLens 是一个 AI 驱动的代码仓库智能解读平台，自动分析任意 GitHub 仓库并生成结构化文档。"
+    "description": "LeeLens 是一个 AI 驱动的代码仓库智能解读平台，自动分析任意 Git 仓库并生成结构化文档。"
   },
   "Common": {
     "add": "添加",
@@ -20,6 +20,7 @@
     "learnMore": "了解更多",
     "getStarted": "立即开始",
     "github": "GitHub",
+    "contact": "联系作者",
     "refresh": "刷新",
     "back": "返回",
     "success": "操作成功",
@@ -39,9 +40,13 @@
   },
   "Home": {
     "heroTitle": "让 AI 为你的代码仓库撰写百科",
-    "heroSubtitle": "输入任意 GitHub 仓库 URL，LeeLens 会自动分析架构、接口、数据模型和业务流程，生成结构化文档。",
-    "repoInputPlaceholder": "粘贴 GitHub 仓库 URL，例如 https://github.com/vercel/next.js",
+    "heroSubtitle": "输入任意 Git 仓库 URL，LeeLens 会自动分析架构、接口、数据模型和业务流程，生成结构化文档。",
+    "repoInputPlaceholder": "粘贴 Git 仓库 URL，例如 https://gitee.com/your-org/your-repo",
     "analyze": "开始解读",
+    "analyzeDeep": "深度解读",
+    "analyzeLight": "轻度解读",
+    "deepHint": "深度解读：详细探索仓库每个模块，调用次数多。适合 Claude Sonnet/Opus、GPT-5、Qwen-Max、付费档 GLM、DeepSeek-V3 等强模型。",
+    "lightHint": "轻度解读：少探索快产出，调用次数大幅减少。适合 GLM-Flash 免费档、DeepSeek-Lite、本地小模型(Qwen-3B/Llama-7B 等) 这类 RPM 紧或推理慢的场景。",
     "featuresTitle": "为什么选择 LeeLens",
     "featuresSubtitle": "多 Agent 协作 · 任务编排 · 多模型智能切换",
     "feature1Title": "多 Agent 协作",
@@ -143,7 +148,8 @@
     "ratingSaved": "评分已保存"
   },
   "Chat": {
-    "title": "AI 对话",
+    "title": "LEE 小助手",
+    "subtitle": "基于本仓库代码事实回答问题",
     "newChat": "新建对话",
     "noSessions": "暂无会话",
     "untitled": "未命名",

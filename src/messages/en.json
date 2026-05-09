@@ -2,7 +2,7 @@
   "Brand": {
     "name": "LeeLens",
     "tagline": "A lens for your codebase",
-    "description": "LeeLens is an AI-powered platform that reads any GitHub repository and generates structured documentation automatically."
+    "description": "LeeLens is an AI-powered platform that reads any Git repository and generates structured documentation automatically."
   },
   "Common": {
     "add": "Add",
@@ -20,6 +20,7 @@
     "learnMore": "Learn more",
     "getStarted": "Get started",
     "github": "GitHub",
+    "contact": "Contact Author",
     "refresh": "Refresh",
     "back": "Back",
     "success": "Success",
@@ -39,9 +40,13 @@
   },
   "Home": {
     "heroTitle": "AI-written wikis for your code",
-    "heroSubtitle": "Paste any GitHub URL. LeeLens analyzes architecture, APIs, data models and business flows into structured docs.",
-    "repoInputPlaceholder": "Paste a GitHub URL, e.g. https://github.com/vercel/next.js",
+    "heroSubtitle": "Paste any Git URL. LeeLens analyzes architecture, APIs, data models and business flows into structured docs.",
+    "repoInputPlaceholder": "Paste a Git URL, e.g. https://gitee.com/your-org/your-repo",
     "analyze": "Analyze",
+    "analyzeDeep": "Deep Analyze",
+    "analyzeLight": "Light Analyze",
+    "deepHint": "Deep Analyze: thoroughly explores every module, many LLM calls. Best for strong models — Claude Sonnet/Opus, GPT-5, Qwen-Max, paid GLM, DeepSeek-V3.",
+    "lightHint": "Light Analyze: explores briefly and writes fast, far fewer LLM calls. Best for free-tier or small models — GLM-Flash free, DeepSeek-Lite, local Qwen-3B / Llama-7B.",
     "featuresTitle": "Why LeeLens",
     "featuresSubtitle": "Multi-agent · Orchestration · Smart model switching",
     "feature1Title": "Multi-agent collaboration",
@@ -143,7 +148,8 @@
     "ratingSaved": "Rating saved"
   },
   "Chat": {
-    "title": "AI Chat",
+    "title": "LEE Assistant",
+    "subtitle": "Answers grounded in this repository's code",
     "newChat": "New chat",
     "noSessions": "No sessions yet",
     "untitled": "Untitled",

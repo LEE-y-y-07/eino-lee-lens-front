@@ -2,11 +2,17 @@
 
 import { Container } from '@/components/layout/container';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { useRouter } from '@/i18n/navigation';
 import { repositoryApi } from '@/lib/api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { ArrowRightIcon, SparklesIcon } from 'lucide-react';
+import { ArrowRightIcon, ChevronDownIcon, SparklesIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type FormEvent, useState } from 'react';
 import { toast } from 'sonner';
@@ -19,7 +25,8 @@ export function Hero() {
   const qc = useQueryClient();
 
   const addRepo = useMutation({
-    mutationFn: (repoUrl: string) => repositoryApi.create({ url: repoUrl }),
+    mutationFn: (args: { repoUrl: string; mode: 'deep' | 'light' }) =>
+      repositoryApi.create({ url: args.repoUrl, generation_mode: args.mode }),
     onSuccess: (repo) => {
       toast.success(tBrand('name'), { description: repo.name });
       qc.invalidateQueries({ queryKey: ['repositories'] });
@@ -31,11 +38,18 @@ export function Hero() {
     },
   });
 
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
+  const triggerAnalyze = (mode: 'deep' | 'light') => {
     const trimmed = url.trim();
-    if (!trimmed) return;
-    addRepo.mutate(trimmed);
+    if (!trimmed) {
+      toast.error(tHome('repoInputPlaceholder'));
+      return;
+    }
+    addRepo.mutate({ repoUrl: trimmed, mode });
+  };
+
+  const submitDeep = (e: FormEvent) => {
+    e.preventDefault();
+    triggerAnalyze('deep');
   };
 
   return (
@@ -57,7 +71,7 @@ export function Hero() {
         </p>
 
         <form
-          onSubmit={submit}
+          onSubmit={submitDeep}
           className="mt-10 flex w-full max-w-2xl flex-col gap-2 sm:flex-row"
         >
           <Input
@@ -69,15 +83,49 @@ export function Hero() {
             disabled={addRepo.isPending}
             className="h-12 flex-1 text-base"
           />
-          <Button
-            type="submit"
-            size="lg"
-            disabled={addRepo.isPending}
-            className="h-12 gap-2"
-          >
-            {tHome('analyze')}
-            <ArrowRightIcon className="size-4" />
-          </Button>
+          {/* 拆分按钮：左半=主操作"深度解读"；右半下拉=切换"轻度解读"。
+              hover 即提示各自适用模型，让用户按手头 key 选合适档位。 */}
+          <div className="flex">
+            <Button
+              type="submit"
+              size="lg"
+              disabled={addRepo.isPending}
+              title={tHome('deepHint')}
+              className="h-12 gap-2 rounded-r-none border-r border-primary-foreground/20"
+            >
+              {tHome('analyzeDeep')}
+              <ArrowRightIcon className="size-4" />
+            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  type="button"
+                  size="lg"
+                  disabled={addRepo.isPending}
+                  className="h-12 rounded-l-none px-3"
+                  aria-label="切换解读模式"
+                >
+                  <ChevronDownIcon className="size-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-72">
+                <DropdownMenuItem
+                  onClick={() => triggerAnalyze('deep')}
+                  className="flex flex-col items-start gap-1 py-3"
+                >
+                  <span className="text-sm font-semibold">{tHome('analyzeDeep')}</span>
+                  <span className="text-xs text-muted-foreground">{tHome('deepHint')}</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => triggerAnalyze('light')}
+                  className="flex flex-col items-start gap-1 py-3"
+                >
+                  <span className="text-sm font-semibold">{tHome('analyzeLight')}</span>
+                  <span className="text-xs text-muted-foreground">{tHome('lightHint')}</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
         </form>
       </Container>
     </section>

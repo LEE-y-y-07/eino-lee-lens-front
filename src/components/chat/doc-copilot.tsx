@@ -9,7 +9,7 @@ import { Switch } from '@/components/ui/switch';
 import { Link, useRouter } from '@/i18n/navigation';
 import { useChat } from '@/hooks/use-chat';
 import { cn } from '@/lib/utils';
-import { ArrowLeftIcon, GlobeIcon, LockIcon, UsersIcon } from 'lucide-react';
+import { ArrowLeftIcon, GlobeIcon, LockIcon, SparklesIcon, UsersIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef } from 'react';
 
@@ -67,15 +67,27 @@ export function DocCopilot({
     <div className="flex h-[calc(100vh-4.5rem)] flex-col">
       {/* Top bar */}
       <div className="flex items-center justify-between gap-2 border-b px-4 py-2">
-        <Button
-          variant="ghost"
-          size="sm"
-          className="gap-1.5"
-          onClick={() => router.push(`/repo/${repoId}`)}
-        >
-          <ArrowLeftIcon className="size-4" />
-          {tCommon('back')}
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="gap-1.5"
+            onClick={() => router.push(`/repo/${repoId}`)}
+          >
+            <ArrowLeftIcon className="size-4" />
+            {tCommon('back')}
+          </Button>
+          {/* 助手品牌:LEE 小助手 + 副标题(适配中英文 i18n,中文是"LEE 小助手") */}
+          <div className="hidden items-center gap-1.5 border-l pl-3 sm:flex">
+            <span className="inline-flex size-6 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <SparklesIcon className="size-3.5" />
+            </span>
+            <div className="flex flex-col leading-tight">
+              <span className="text-sm font-semibold">{t('title')}</span>
+              <span className="text-[10px] text-muted-foreground">{t('subtitle')}</span>
+            </div>
+          </div>
+        </div>
         <div className="flex items-center gap-3 text-xs">
           {chat.currentSession && (
             <div className="flex items-center gap-1.5">

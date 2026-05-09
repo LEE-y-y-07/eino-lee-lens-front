@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Link, usePathname } from '@/i18n/navigation';
 import { useScroll } from '@/hooks/use-scroll';
 import { cn } from '@/lib/utils';
-import { ExternalLinkIcon } from 'lucide-react';
+import { MailIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 interface NavItem {
@@ -88,14 +88,12 @@ export function Navbar() {
                 variant="ghost"
                 size="icon"
                 className="size-8"
-                aria-label={tCommon('github')}
+                aria-label={tCommon('contact')}
               >
                 <a
-                  href="https://github.com/weibaohui/openDeepWiki"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="mailto:lyyitcode@163.com?subject=LeeLens%20%E5%8F%8D%E9%A6%88"
                 >
-                  <ExternalLinkIcon className="size-4" />
+                  <MailIcon className="size-4" />
                 </a>
               </Button>
             </div>

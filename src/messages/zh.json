@@ -180,7 +180,7 @@
     "addNew": "添加配置",
     "edit": "编辑配置",
     "name": "名称",
-    "provider": "Provider",
+    "provider": "提供商",
     "baseUrl": "Base URL",
     "apiKey": "API Key",
     "model": "模型",

@@ -2,17 +2,12 @@
 
 import { Container } from '@/components/layout/container';
 import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { useRouter } from '@/i18n/navigation';
 import { repositoryApi } from '@/lib/api';
+import { cn } from '@/lib/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { ArrowRightIcon, ChevronDownIcon, SparklesIcon } from 'lucide-react';
+import { ArrowRightIcon, SparklesIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type FormEvent, useState } from 'react';
 import { toast } from 'sonner';
@@ -21,6 +16,7 @@ export function Hero() {
   const tBrand = useTranslations('Brand');
   const tHome = useTranslations('Home');
   const [url, setUrl] = useState('');
+  const [mode, setMode] = useState<'light' | 'deep'>('light');
   const router = useRouter();
   const qc = useQueryClient();
 
@@ -38,18 +34,14 @@ export function Hero() {
     },
   });
 
-  const triggerAnalyze = (mode: 'deep' | 'light') => {
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
     const trimmed = url.trim();
     if (!trimmed) {
       toast.error(tHome('repoInputPlaceholder'));
       return;
     }
     addRepo.mutate({ repoUrl: trimmed, mode });
-  };
-
-  const submitDeep = (e: FormEvent) => {
-    e.preventDefault();
-    triggerAnalyze('deep');
   };
 
   return (
@@ -70,10 +62,7 @@ export function Hero() {
           {tHome('heroSubtitle')}
         </p>
 
-        <form
-          onSubmit={submitDeep}
-          className="mt-10 flex w-full max-w-2xl flex-col gap-2 sm:flex-row"
-        >
+        <form onSubmit={submit} className="mt-10 flex w-full max-w-2xl flex-col gap-4">
           <Input
             type="url"
             required
@@ -81,53 +70,90 @@ export function Hero() {
             onChange={(e) => setUrl(e.target.value)}
             placeholder={tHome('repoInputPlaceholder')}
             disabled={addRepo.isPending}
-            className="h-12 flex-1 text-base"
+            className="h-12 text-base"
           />
-          {/* 拆分按钮：左半=主操作"深度解读"；右半下拉=切换"轻度解读"。
-              hover 即提示各自适用模型，让用户按手头 key 选合适档位。 */}
-          <div className="flex">
-            <Button
-              type="submit"
-              size="lg"
+
+          <div
+            role="radiogroup"
+            aria-label={tHome('modeGroupLabel')}
+            className="grid gap-3 sm:grid-cols-2"
+          >
+            <ModeCard
+              selected={mode === 'light'}
+              onSelect={() => setMode('light')}
+              title={tHome('analyzeLight')}
+              hint={tHome('lightHint')}
               disabled={addRepo.isPending}
-              title={tHome('deepHint')}
-              className="h-12 gap-2 rounded-r-none border-r border-primary-foreground/20"
-            >
-              {tHome('analyzeDeep')}
-              <ArrowRightIcon className="size-4" />
-            </Button>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  type="button"
-                  size="lg"
-                  disabled={addRepo.isPending}
-                  className="h-12 rounded-l-none px-3"
-                  aria-label="切换解读模式"
-                >
-                  <ChevronDownIcon className="size-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-72">
-                <DropdownMenuItem
-                  onClick={() => triggerAnalyze('deep')}
-                  className="flex flex-col items-start gap-1 py-3"
-                >
-                  <span className="text-sm font-semibold">{tHome('analyzeDeep')}</span>
-                  <span className="text-xs text-muted-foreground">{tHome('deepHint')}</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => triggerAnalyze('light')}
-                  className="flex flex-col items-start gap-1 py-3"
-                >
-                  <span className="text-sm font-semibold">{tHome('analyzeLight')}</span>
-                  <span className="text-xs text-muted-foreground">{tHome('lightHint')}</span>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            />
+            <ModeCard
+              selected={mode === 'deep'}
+              onSelect={() => setMode('deep')}
+              title={tHome('analyzeDeep')}
+              hint={tHome('deepHint')}
+              disabled={addRepo.isPending}
+            />
           </div>
+
+          <Button
+            type="submit"
+            size="lg"
+            disabled={addRepo.isPending}
+            className="h-12 gap-2 self-center px-10"
+          >
+            {tHome('analyze')}
+            <ArrowRightIcon className="size-4" />
+          </Button>
         </form>
       </Container>
     </section>
+  );
+}
+
+function ModeCard({
+  selected,
+  onSelect,
+  title,
+  hint,
+  disabled,
+}: {
+  selected: boolean;
+  onSelect: () => void;
+  title: string;
+  hint: string;
+  disabled: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={selected}
+      onClick={onSelect}
+      disabled={disabled}
+      className={cn(
+        'group relative flex flex-col gap-2 rounded-lg border bg-card p-4 text-left transition-all',
+        'hover:border-primary/40 hover:shadow-sm',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        selected
+          ? 'border-primary bg-primary/5 ring-1 ring-primary/30'
+          : 'border-border',
+        disabled && 'cursor-not-allowed opacity-60',
+      )}
+    >
+      <div className="flex items-center gap-2">
+        <span
+          aria-hidden
+          className={cn(
+            'flex size-4 shrink-0 items-center justify-center rounded-full border transition-colors',
+            selected
+              ? 'border-primary bg-primary'
+              : 'border-muted-foreground/40 bg-transparent',
+          )}
+        >
+          {selected && <span className="size-1.5 rounded-full bg-primary-foreground" />}
+        </span>
+        <span className="text-sm font-semibold">{title}</span>
+      </div>
+      <p className="text-xs leading-relaxed text-muted-foreground">{hint}</p>
+    </button>
   );
 }

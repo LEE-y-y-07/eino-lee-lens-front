@@ -8,7 +8,7 @@ import { Link } from '@/i18n/navigation';
 import { repositoryApi } from '@/lib/api';
 import type { RepoStatus, Repository } from '@/lib/types';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowUpRightIcon, GitBranchIcon } from 'lucide-react';
+import { GitBranchIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 const statusVariant: Record<RepoStatus, 'default' | 'secondary' | 'destructive' | 'outline'> = {
@@ -71,17 +71,12 @@ export function RecentRepos() {
               >
                 <Card className="h-full transition-all hover:shadow-md hover:border-primary/40">
                   <CardHeader>
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0 flex-1">
-                        <CardTitle className="truncate text-base">
-                          {repo.name || repo.url}
-                        </CardTitle>
-                        <CardDescription className="truncate">
-                          {repo.description || repo.url}
-                        </CardDescription>
-                      </div>
-                      <ArrowUpRightIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </div>
+                    <CardTitle className="truncate text-base">
+                      {repo.name || repo.url}
+                    </CardTitle>
+                    <CardDescription className="truncate">
+                      {repo.description || repo.url}
+                    </CardDescription>
                   </CardHeader>
                   <CardContent className="flex items-center justify-between gap-2">
                     <Badge variant={statusVariant[repo.status] || 'outline'}>

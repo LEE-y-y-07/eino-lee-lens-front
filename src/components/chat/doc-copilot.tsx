@@ -3,6 +3,7 @@
 import { ChatInput } from '@/components/chat/chat-input';
 import { MessageList } from '@/components/chat/message-list';
 import { SessionSidebar } from '@/components/chat/session-sidebar';
+import { Container } from '@/components/layout/container';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
@@ -64,7 +65,7 @@ export function DocCopilot({
   };
 
   return (
-    <div className="flex h-[calc(100vh-4.5rem)] flex-col">
+    <Container className="flex h-[calc(100vh-4.5rem)] flex-col px-0">
       {/* Top bar */}
       <div className="flex items-center justify-between gap-2 border-b px-4 py-2">
         <div className="flex items-center gap-2">
@@ -178,7 +179,7 @@ export function DocCopilot({
           )}
         </main>
       </div>
-    </div>
+    </Container>
   );
 }
 

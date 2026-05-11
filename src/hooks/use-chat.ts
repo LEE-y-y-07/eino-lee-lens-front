@@ -71,17 +71,21 @@ export function useChat(repoId: number): UseChatReturn {
       }
       case 'thinking_start': {
         const payload = msg.payload as { message_id?: string } | undefined;
+        if (!payload?.message_id) break;
         // Bind real message_id to placeholder
         setMessages((prev) => {
-          const list = [...prev];
-          const last = list[list.length - 1];
-          if (last && last.role === 'assistant' && last.isPlaceholder && payload?.message_id) {
-            last.message_id = payload.message_id;
-            placeholderIdRef.current = payload.message_id;
-            last.isPlaceholder = false;
-            last.status = 'streaming';
-          }
-          return list;
+          const lastIdx = prev.length - 1;
+          if (lastIdx < 0) return prev;
+          const last = prev[lastIdx];
+          if (!(last.role === 'assistant' && last.isPlaceholder)) return prev;
+          placeholderIdRef.current = payload.message_id!;
+          const updated: ChatMessage = {
+            ...last,
+            message_id: payload.message_id!,
+            isPlaceholder: false,
+            status: 'streaming',
+          };
+          return [...prev.slice(0, lastIdx), updated];
         });
         break;
       }
@@ -97,26 +101,28 @@ export function useChat(repoId: number): UseChatReturn {
         const argsStr =
           typeof p.arguments === 'string' ? p.arguments : JSON.stringify(p.arguments);
         setMessages((prev) => {
-          const list = [...prev];
-          const last = list[list.length - 1];
-          if (last?.role === 'assistant') {
-            last.isPlaceholder = false;
-            const existing = last.tool_calls?.some(
-              (t) => t.tool_call_id === p.tool_call_id
-            );
-            if (!existing) {
-              const tc: ToolCall = {
-                id: Date.now(),
-                tool_call_id: p.tool_call_id,
-                tool_name: p.tool_name,
-                arguments: argsStr,
-                status: 'running',
-                duration_ms: 0,
-              };
-              last.tool_calls = [...(last.tool_calls || []), tc];
-            }
-          }
-          return list;
+          const lastIdx = prev.length - 1;
+          if (lastIdx < 0) return prev;
+          const last = prev[lastIdx];
+          if (last.role !== 'assistant') return prev;
+          const existing = last.tool_calls?.some(
+            (t) => t.tool_call_id === p.tool_call_id
+          );
+          if (existing) return prev;
+          const tc: ToolCall = {
+            id: Date.now(),
+            tool_call_id: p.tool_call_id,
+            tool_name: p.tool_name,
+            arguments: argsStr,
+            status: 'running',
+            duration_ms: 0,
+          };
+          const updated: ChatMessage = {
+            ...last,
+            isPlaceholder: false,
+            tool_calls: [...(last.tool_calls || []), tc],
+          };
+          return [...prev.slice(0, lastIdx), updated];
         });
         break;
       }
@@ -127,36 +133,58 @@ export function useChat(repoId: number): UseChatReturn {
           duration_ms: number;
         };
         setMessages((prev) => {
-          const list = [...prev];
-          const last = list[list.length - 1];
-          const tc = last?.tool_calls?.find((t) => t.tool_call_id === p.tool_call_id);
-          if (tc) {
-            tc.result = p.result;
-            tc.status = 'completed';
-            tc.duration_ms = p.duration_ms;
-          }
-          return list;
+          const lastIdx = prev.length - 1;
+          if (lastIdx < 0) return prev;
+          const last = prev[lastIdx];
+          if (!last.tool_calls) return prev;
+          const tcIdx = last.tool_calls.findIndex(
+            (t) => t.tool_call_id === p.tool_call_id
+          );
+          if (tcIdx < 0) return prev;
+          const updatedTc: ToolCall = {
+            ...last.tool_calls[tcIdx],
+            result: p.result,
+            status: 'completed',
+            duration_ms: p.duration_ms,
+          };
+          const updated: ChatMessage = {
+            ...last,
+            tool_calls: [
+              ...last.tool_calls.slice(0, tcIdx),
+              updatedTc,
+              ...last.tool_calls.slice(tcIdx + 1),
+            ],
+          };
+          return [...prev.slice(0, lastIdx), updated];
         });
         break;
       }
       case 'content_delta': {
         const p = msg.payload as { message_id: string; delta: string };
         setMessages((prev) => {
-          const list = [...prev];
-          // prefer match by message_id
-          let target =
-            list.find((m) => m.message_id === p.message_id) ||
-            (placeholderIdRef.current
-              ? list.find((m) => m.message_id === placeholderIdRef.current)
-              : undefined) ||
-            list[list.length - 1];
-          if (target && target.role === 'assistant') {
-            target.message_id = p.message_id;
-            target.content = (target.content || '') + p.delta;
-            target.status = 'streaming';
-            target.isPlaceholder = false;
+          // 优先按 message_id 匹配，找不到则按 placeholder，最后兜底取最后一条
+          let targetIdx = prev.findIndex((m) => m.message_id === p.message_id);
+          if (targetIdx < 0 && placeholderIdRef.current) {
+            targetIdx = prev.findIndex(
+              (m) => m.message_id === placeholderIdRef.current
+            );
           }
-          return list;
+          if (targetIdx < 0) targetIdx = prev.length - 1;
+          if (targetIdx < 0) return prev;
+          const target = prev[targetIdx];
+          if (target.role !== 'assistant') return prev;
+          const updated: ChatMessage = {
+            ...target,
+            message_id: p.message_id,
+            content: (target.content || '') + p.delta,
+            status: 'streaming',
+            isPlaceholder: false,
+          };
+          return [
+            ...prev.slice(0, targetIdx),
+            updated,
+            ...prev.slice(targetIdx + 1),
+          ];
         });
         break;
       }
@@ -164,10 +192,14 @@ export function useChat(repoId: number): UseChatReturn {
         setIsStreaming(false);
         placeholderIdRef.current = null;
         setMessages((prev) => {
-          const list = [...prev];
-          const last = list[list.length - 1];
-          if (last?.role === 'assistant') last.status = 'completed';
-          return list;
+          const lastIdx = prev.length - 1;
+          if (lastIdx < 0) return prev;
+          const last = prev[lastIdx];
+          if (last.role !== 'assistant') return prev;
+          return [
+            ...prev.slice(0, lastIdx),
+            { ...last, status: 'completed' },
+          ];
         });
         break;
       }
@@ -175,10 +207,14 @@ export function useChat(repoId: number): UseChatReturn {
         setIsStreaming(false);
         placeholderIdRef.current = null;
         setMessages((prev) => {
-          const list = [...prev];
-          const last = list[list.length - 1];
-          if (last?.role === 'assistant') last.status = 'stopped';
-          return list;
+          const lastIdx = prev.length - 1;
+          if (lastIdx < 0) return prev;
+          const last = prev[lastIdx];
+          if (last.role !== 'assistant') return prev;
+          return [
+            ...prev.slice(0, lastIdx),
+            { ...last, status: 'stopped' },
+          ];
         });
         break;
       }
@@ -187,10 +223,14 @@ export function useChat(repoId: number): UseChatReturn {
         setError(p?.message || 'Server error');
         setIsStreaming(false);
         setMessages((prev) => {
-          const list = [...prev];
-          const last = list[list.length - 1];
-          if (last?.role === 'assistant') last.status = 'error';
-          return list;
+          const lastIdx = prev.length - 1;
+          if (lastIdx < 0) return prev;
+          const last = prev[lastIdx];
+          if (last.role !== 'assistant') return prev;
+          return [
+            ...prev.slice(0, lastIdx),
+            { ...last, status: 'error' },
+          ];
         });
         break;
       }

@@ -46,7 +46,10 @@ function fixMermaidNodeQuotes(src: string): string {
     const alreadyQuoted =
       (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
       (trimmed.startsWith("'") && trimmed.endsWith("'"));
-    const hasSpecial = /[()（），,：:；;\s]/.test(text);
+    // 任何非纯 ASCII 字母数字/下划线/连字符的 label 都加引号 ——
+    // mermaid 11 严格 parser 对中文、空格、< > / @ : . , ? ! 等都会拒绝。
+    // 加引号后 label 当作字面文本处理，<br/> 等仍由渲染层解析为换行。
+    const hasSpecial = !/^[A-Za-z0-9_\-]+$/.test(trimmed);
     const finalText = !alreadyQuoted && hasSpecial
       ? `"${text.replace(/"/g, '&quot;')}"`
       : text;

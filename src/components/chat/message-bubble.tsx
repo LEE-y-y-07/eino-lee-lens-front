@@ -19,6 +19,13 @@ import { useTranslations } from 'next-intl';
 //   1. 优先提取 <final>...</final> 作为主回答,<thinking>...</thinking> 作为可折叠的思考
 //   2. 如果没有任何标签,把 content 当主回答
 //   3. 如果只有 <thinking> 没 <final>,主回答留空(说明还没输出最终答案)
+//   4. 任何提取出的子串都再剥一遍 <thinking>/<final> 协议标签 —— 模型偶尔会嵌套
+//      (例如 <thinking>step1<final>ans</final></thinking>),否则残留标签会被 ReactMarkdown
+//      + rehypeRaw 当作未知 HTML tag 触发 React "unrecognized tag" warning。
+function stripProtocolTags(s: string): string {
+  return s.replace(/<\/?(?:thinking|final)>/g, '');
+}
+
 function splitThinkingFinal(content: string): { thinking: string; final: string } {
   if (!content) return { thinking: '', final: '' };
   let thinking = '';
@@ -27,18 +34,17 @@ function splitThinkingFinal(content: string): { thinking: string; final: string 
   const thinkingMatches = content.match(/<thinking>([\s\S]*?)<\/thinking>/g);
   if (thinkingMatches) {
     thinking = thinkingMatches
-      .map((m) => m.replace(/<\/?thinking>/g, '').trim())
+      .map((m) => stripProtocolTags(m).trim())
       .filter(Boolean)
       .join('\n\n---\n\n');
   }
   const finalMatch = content.match(/<final>([\s\S]*?)<\/final>/);
   if (finalMatch) {
-    final = finalMatch[1].trim();
+    final = stripProtocolTags(finalMatch[1]).trim();
   } else {
     // 没有 final 标签:把 content 去掉所有 thinking 块后的剩余作为主回答
     const remaining = content.replace(/<thinking>[\s\S]*?<\/thinking>/g, '').trim();
-    // 去掉孤立的开闭标签
-    final = remaining.replace(/<\/?thinking>/g, '').replace(/<\/?final>/g, '').trim();
+    final = stripProtocolTags(remaining).trim();
   }
   return { thinking, final };
 }

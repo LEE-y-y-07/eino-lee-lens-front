@@ -41,7 +41,8 @@ export function DocViewerLayout({
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
-        <aside className="lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
+        {/* navbar 高度 = 4.5rem（py-3 + 内容），与 doc-copilot 等其他 full-height 布局保持一致 */}
+        <aside className="lg:sticky lg:top-[4.5rem] lg:self-start lg:max-h-[calc(100vh-5rem)] lg:overflow-y-auto">
           <DocToc
             repoId={repoId}
             activeDocId={activeDocId}

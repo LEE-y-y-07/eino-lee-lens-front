@@ -86,9 +86,9 @@ export function AgentEditor() {
   const dirty = draft !== originalContent;
 
   return (
-    <div className="grid min-h-[60vh] gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
+    <div className="grid min-h-[60vh] gap-4 lg:grid-cols-[260px_minmax(0,1fr)] lg:h-[calc(100vh-10rem)]">
       {/* Sidebar */}
-      <Card className="flex min-h-0 flex-col p-0">
+      <Card className="flex min-h-0 flex-col p-0 lg:max-h-full">
         <div className="border-b p-2">
           <div className="relative">
             <SearchIcon className="absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />

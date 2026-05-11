@@ -157,7 +157,7 @@ export function ApiKeyList() {
                   {items.map((k) => (
                     <TableRow key={k.id}>
                       <TableCell className="font-medium">{k.name}</TableCell>
-                      <TableCell>
+                      <TableCell className="whitespace-nowrap">
                         <Badge
                           variant="secondary"
                           className={providerTone[k.provider] || ''}
@@ -166,8 +166,8 @@ export function ApiKeyList() {
                         </Badge>
                       </TableCell>
                       <TableCell className="font-mono text-xs">{k.model}</TableCell>
-                      <TableCell className="text-right">{k.priority}</TableCell>
-                      <TableCell>
+                      <TableCell className="whitespace-nowrap text-right">{k.priority}</TableCell>
+                      <TableCell className="whitespace-nowrap">
                         <div className="flex items-center gap-2">
                           <Switch
                             checked={k.status === 'enabled'}
@@ -184,10 +184,10 @@ export function ApiKeyList() {
                           )}
                         </div>
                       </TableCell>
-                      <TableCell className="text-right tabular-nums">
+                      <TableCell className="whitespace-nowrap text-right tabular-nums">
                         {k.request_count}
                       </TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="w-20 text-right">
                         <div className="flex justify-end gap-1">
                           <Button
                             variant="ghost"

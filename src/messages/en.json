@@ -245,7 +245,7 @@
     "targetServer": "Peer server",
     "selectTarget": "Pick a saved peer",
     "noTargets": "No peers saved yet",
-    "newTargetPlaceholder": "http://peer.example.com",
+    "newTargetPlaceholder": "http://peer.example.com (/api/sync auto-appended)",
     "localRepo": "Local repo",
     "remoteRepo": "Remote repo",
     "selectRepo": "Pick a repo",

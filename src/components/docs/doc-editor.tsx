@@ -108,7 +108,7 @@ export function DocEditor({
       <div
         className={cn(
           'grid gap-3',
-          mode === 'split' && 'lg:grid-cols-2',
+          mode === 'split' && 'lg:grid-cols-2 lg:h-[70vh]',
           mode === 'edit' && 'grid-cols-1',
           mode === 'preview' && 'grid-cols-1'
         )}
@@ -119,14 +119,26 @@ export function DocEditor({
             onChange={(e) => setContent(e.target.value)}
             spellCheck={false}
             className={cn(
-              'min-h-[60vh] w-full resize-y rounded-md border bg-background p-4',
+              'w-full rounded-md border bg-background p-4',
               'font-mono text-sm leading-relaxed',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              // split 模式在 lg 下与 preview 共享父容器固定高度，避免两边各自有 min-h
+              // 导致内容差异时高度不齐、出现两套独立滚动条
+              mode === 'split'
+                ? 'min-h-[60vh] resize-y lg:min-h-0 lg:h-full lg:resize-none'
+                : 'min-h-[60vh] resize-y'
             )}
           />
         )}
         {mode !== 'edit' && (
-          <div className="min-h-[60vh] overflow-auto rounded-md border bg-card p-4">
+          <div
+            className={cn(
+              'overflow-auto rounded-md border bg-card p-4',
+              mode === 'split'
+                ? 'min-h-[60vh] lg:min-h-0 lg:h-full'
+                : 'min-h-[60vh]'
+            )}
+          >
             <Markdown content={content} docId={docId} />
           </div>
         )}

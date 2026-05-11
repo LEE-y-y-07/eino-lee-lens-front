@@ -177,7 +177,7 @@ export function TaskList({ repoId, tasks, loading }: {
                           {task.writer_name || '—'}
                         </span>
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="whitespace-nowrap">
                         <Badge
                           variant="outline"
                           className={cn('gap-1 font-normal', statusTone[task.status])}
@@ -186,7 +186,7 @@ export function TaskList({ repoId, tasks, loading }: {
                           {t(`status_${task.status}` as 'status_pending')}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-xs text-muted-foreground">
+                      <TableCell className="whitespace-nowrap text-xs text-muted-foreground">
                         {task.started_at
                           ? f.dateTime(new Date(task.started_at), {
                               hour: '2-digit',
@@ -194,7 +194,7 @@ export function TaskList({ repoId, tasks, loading }: {
                             })
                           : '—'}
                       </TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="w-12 text-right">
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <Button variant="ghost" size="icon" className="size-8">

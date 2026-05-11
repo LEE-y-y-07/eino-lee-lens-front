@@ -245,7 +245,7 @@
     "targetServer": "对端服务器",
     "selectTarget": "选择已保存的对端",
     "noTargets": "还没有保存的对端",
-    "newTargetPlaceholder": "http://peer.example.com",
+    "newTargetPlaceholder": "http://peer.example.com（可省略 /api/sync）",
     "localRepo": "本端仓库",
     "remoteRepo": "远端仓库",
     "selectRepo": "选择仓库",

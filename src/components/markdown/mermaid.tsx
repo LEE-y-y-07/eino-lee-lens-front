@@ -56,6 +56,29 @@ function fixMermaidNodeQuotes(src: string): string {
   return result;
 }
 
+/**
+ * 修复 subgraph 标题里包含半角括号的问题。
+ * mermaid 11.x 的 lexer 即便在引号内也会把 `()` 识别为分组操作符，导致解析崩盘。
+ * 本函数把 subgraph "..." 标题里的半角括号替换为全角（）。
+ *
+ * 例：
+ *   subgraph "Spring Boot 应用 (端口 8899)"
+ * → subgraph "Spring Boot 应用 （端口 8899）"
+ */
+function fixMermaidSubgraphTitles(src: string): string {
+  return src.replace(
+    /subgraph\s+"([^"\n]*)"/g,
+    (_match, title: string) => {
+      const safe = title.replace(/\(/g, '（').replace(/\)/g, '）');
+      return `subgraph "${safe}"`;
+    }
+  );
+}
+
+function sanitizeMermaid(src: string): string {
+  return fixMermaidNodeQuotes(fixMermaidSubgraphTitles(src));
+}
+
 export function Mermaid({ code }: { code: string }) {
   const id = useId().replace(/:/g, '');
   const containerRef = useRef<HTMLDivElement>(null);
@@ -73,7 +96,7 @@ export function Mermaid({ code }: { code: string }) {
           securityLevel: 'loose',
           theme: resolvedTheme === 'dark' ? 'dark' : 'default',
         });
-        const { svg } = await mod.render(`m-${id}`, fixMermaidNodeQuotes(code));
+        const { svg } = await mod.render(`m-${id}`, sanitizeMermaid(code));
         if (alive) {
           setSvg(svg);
           setErr('');

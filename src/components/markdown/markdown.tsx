@@ -6,7 +6,6 @@ import { documentApi } from '@/lib/api';
 import { cn } from '@/lib/utils';
 import ReactMarkdown from 'react-markdown';
 import rehypeHighlight from 'rehype-highlight';
-import rehypeRaw from 'rehype-raw';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
 
@@ -26,7 +25,6 @@ export function Markdown({ content, className, docId }: MarkdownProps) {
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[
-          rehypeRaw,
           rehypeSlug,
           [rehypeHighlight, { detect: true, ignoreMissing: true }],
         ]}

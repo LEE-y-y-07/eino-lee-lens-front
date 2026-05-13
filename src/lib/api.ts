@@ -168,18 +168,24 @@ export const apiKeyApi = {
 };
 
 export const chatApi = {
-  createSession: (repoId: number) =>
+  createSession: (repoId: number, params?: { doc_id?: number }) =>
     request<{ session_id: string; repository_id: number; created_at: string }>(
       `/api/repositories/${repoId}/chat/sessions`,
-      { method: 'POST' }
+      {
+        method: 'POST',
+        body: params?.doc_id
+          ? JSON.stringify({ doc_id: params.doc_id })
+          : undefined,
+      }
     ),
   listSessions: (
     repoId: number,
-    params?: { page?: number; page_size?: number }
+    params?: { page?: number; page_size?: number; doc_id?: number }
   ) => {
     const qs = new URLSearchParams();
     if (params?.page) qs.set('page', String(params.page));
     if (params?.page_size) qs.set('page_size', String(params.page_size));
+    if (params?.doc_id) qs.set('doc_id', String(params.doc_id));
     const suffix = qs.toString() ? `?${qs.toString()}` : '';
     return request<ChatSessionListResponse>(
       `/api/repositories/${repoId}/chat/sessions${suffix}`

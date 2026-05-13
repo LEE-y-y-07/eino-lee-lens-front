@@ -74,7 +74,7 @@ export function DocSingleView({
                 <div className="flex flex-wrap items-center gap-2">
                   <DocRating docId={doc.id} />
                   <DocTokenUsage docId={doc.id} />
-                  <DocChatDrawer repoId={repoId} />
+                  <DocChatDrawer repoId={repoId} docId={doc.id} />
                   <DocVersionsSheet
                     docId={doc.id}
                     currentVersion={doc.version}

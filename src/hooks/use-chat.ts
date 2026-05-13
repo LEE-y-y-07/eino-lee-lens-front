@@ -38,7 +38,11 @@ function genId(prefix: string) {
   return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 }
 
-export function useChat(repoId: number): UseChatReturn {
+export function useChat(
+  repoId: number,
+  opts?: { docId?: number }
+): UseChatReturn {
+  const docId = opts?.docId;
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [sessionsLoading, setSessionsLoading] = useState(false);
   const [currentSession, setCurrentSession] = useState<ChatSession | null>(null);
@@ -273,14 +277,17 @@ export function useChat(repoId: number): UseChatReturn {
   const loadSessions = useCallback(async () => {
     setSessionsLoading(true);
     try {
-      const res = await chatApi.listSessions(repoId, { page_size: 50 });
+      const res = await chatApi.listSessions(repoId, {
+        page_size: 50,
+        doc_id: docId,
+      });
       setSessions(res.items);
     } catch (e) {
       setError((e as Error).message);
     } finally {
       setSessionsLoading(false);
     }
-  }, [repoId]);
+  }, [repoId, docId]);
 
   const selectSession = useCallback(
     async (sessionId: string) => {
@@ -303,7 +310,7 @@ export function useChat(repoId: number): UseChatReturn {
 
   const createSession = useCallback(async (): Promise<ChatSession | null> => {
     try {
-      const created = await chatApi.createSession(repoId);
+      const created = await chatApi.createSession(repoId, { doc_id: docId });
       const session: ChatSession = {
         id: Date.now(),
         session_id: created.session_id,
@@ -324,7 +331,7 @@ export function useChat(repoId: number): UseChatReturn {
       setError((e as Error).message);
       return null;
     }
-  }, [connect, repoId]);
+  }, [connect, repoId, docId]);
 
   const deleteSession = useCallback(
     async (sessionId: string) => {

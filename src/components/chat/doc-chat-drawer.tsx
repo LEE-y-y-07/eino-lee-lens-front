@@ -19,11 +19,20 @@ import { useEffect, useRef, useState } from 'react';
 
 /**
  * 文档阅读页右侧的"就此文档提问"抽屉。
- * - 打开时若没有会话则自动 createSession
+ * - 打开时若没有会话则自动 createSession（绑定 docId）
  * - 否则选第一条已有会话（保留上下文）
  * - 抽屉关闭时断开 WS（由 useChat 在卸载时清理）
+ *
+ * 抽屉内的 useChat 会按 docId 过滤会话列表，确保用户只看到当前文档的会话；
+ * 外层全局会话列表（chat-public-list 等）保持不过滤，仍可看到所有会话。
  */
-export function DocChatDrawer({ repoId }: { repoId: number }) {
+export function DocChatDrawer({
+  repoId,
+  docId,
+}: {
+  repoId: number;
+  docId: number;
+}) {
   const t = useTranslations('Chat');
   const [open, setOpen] = useState(false);
 
@@ -46,15 +55,15 @@ export function DocChatDrawer({ repoId }: { repoId: number }) {
           </SheetDescription>
         </SheetHeader>
         {/* Only mount chat body when open, so WS only connects on demand */}
-        {open && <ChatPanel repoId={repoId} />}
+        {open && <ChatPanel repoId={repoId} docId={docId} />}
       </SheetContent>
     </Sheet>
   );
 }
 
-function ChatPanel({ repoId }: { repoId: number }) {
+function ChatPanel({ repoId, docId }: { repoId: number; docId: number }) {
   const t = useTranslations('Chat');
-  const chat = useChat(repoId);
+  const chat = useChat(repoId, { docId });
   const bootstrapped = useRef(false);
 
   useEffect(() => {

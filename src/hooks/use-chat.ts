@@ -249,7 +249,10 @@ export function useChat(
       try {
         const ws = new WebSocket(chatStreamUrl(repoId, sessionId));
         wsRef.current = ws;
-        ws.onopen = () => setConnectionStatus('connected');
+        ws.onopen = () => {
+          setConnectionStatus('connected');
+          setError(null); // 连接成功后清掉前一次失败的错误条，避免与"已连接"状态矛盾
+        };
         ws.onmessage = (e) => {
           try {
             const parsed = JSON.parse(e.data) as ServerMessage;

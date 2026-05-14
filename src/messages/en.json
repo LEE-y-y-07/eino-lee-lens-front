@@ -76,6 +76,8 @@
     "viewDocs": "View docs",
     "viewDetail": "View details",
     "runAll": "Run all tasks",
+    "pauseAll": "Pause all",
+    "resumeAll": "Resume ({count})",
     "branch": "Branch",
     "commit": "Commit",
     "size": "Size",

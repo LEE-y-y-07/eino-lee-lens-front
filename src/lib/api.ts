@@ -98,6 +98,16 @@ export const taskApi = {
     request<Record<string, number>>(
       `/api/repositories/${repoId}/tasks/stats`
     ),
+  pauseAll: (repoId: number) =>
+    request<{ message: string; paused: number }>(
+      `/api/repositories/${repoId}/tasks/pause-all`,
+      { method: 'POST' }
+    ),
+  resumeAll: (repoId: number) =>
+    request<{ message: string; resumed: number }>(
+      `/api/repositories/${repoId}/tasks/resume-all`,
+      { method: 'POST' }
+    ),
   run: (id: number) =>
     request<{ message: string }>(`/api/tasks/${id}/run`, { method: 'POST' }),
   retry: (id: number) =>

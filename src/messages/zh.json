@@ -76,6 +76,8 @@
     "viewDocs": "查看文档",
     "viewDetail": "查看详情",
     "runAll": "执行所有任务",
+    "pauseAll": "暂停所有",
+    "resumeAll": "恢复 ({count})",
     "branch": "分支",
     "commit": "提交",
     "size": "体积",

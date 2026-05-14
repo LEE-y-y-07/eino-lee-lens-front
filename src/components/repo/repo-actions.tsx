@@ -19,9 +19,9 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Link, useRouter } from '@/i18n/navigation';
-import { documentApi, repositoryApi } from '@/lib/api';
+import { documentApi, repositoryApi, taskApi } from '@/lib/api';
 import type { Repository } from '@/lib/types';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   CheckIcon,
   CloudDownloadIcon,
@@ -35,6 +35,7 @@ import {
   MessageSquareIcon,
   MoreVerticalIcon,
   NetworkIcon,
+  PauseIcon,
   PlayIcon,
   Trash2Icon,
 } from 'lucide-react';
@@ -65,6 +66,27 @@ export function RepoActions({ repo }: { repo: Repository }) {
 
   const runAll = useMutation({
     mutationFn: () => repositoryApi.runAll(repo.id),
+    onSuccess: onOk,
+    onError: onErr,
+  });
+  // 任务统计：用于决定显示"暂停所有"还是"恢复所有"按钮 + 计数
+  const stats = useQuery({
+    queryKey: ['task-stats', repo.id],
+    queryFn: () => taskApi.getStats(repo.id),
+    refetchInterval: 5000,
+  });
+  const pausedCount = stats.data?.paused ?? 0;
+  const activeCount =
+    (stats.data?.pending ?? 0) +
+    (stats.data?.queued ?? 0) +
+    (stats.data?.running ?? 0);
+  const pauseAll = useMutation({
+    mutationFn: () => taskApi.pauseAll(repo.id),
+    onSuccess: onOk,
+    onError: onErr,
+  });
+  const resumeAll = useMutation({
+    mutationFn: () => taskApi.resumeAll(repo.id),
     onSuccess: onOk,
     onError: onErr,
   });
@@ -139,6 +161,33 @@ export function RepoActions({ repo }: { repo: Repository }) {
         <PlayIcon className="size-4" />
         {t('runAll')}
       </Button>
+
+      {/*
+        暂停 / 恢复 互斥按钮：
+        - 有 paused 任务时显示"恢复 N"
+        - 否则显示"暂停所有"（disabled 当没有可暂停的任务）
+      */}
+      {pausedCount > 0 ? (
+        <Button
+          variant="outline"
+          onClick={() => resumeAll.mutate()}
+          disabled={resumeAll.isPending}
+          className="gap-1.5"
+        >
+          <PlayIcon className="size-4" />
+          {t('resumeAll', { count: pausedCount })}
+        </Button>
+      ) : (
+        <Button
+          variant="outline"
+          onClick={() => pauseAll.mutate()}
+          disabled={pauseAll.isPending || activeCount === 0}
+          className="gap-1.5"
+        >
+          <PauseIcon className="size-4" />
+          {t('pauseAll')}
+        </Button>
+      )}
 
       <Button asChild variant="outline" className="gap-1.5">
         <Link href={`/repo/${repo.id}/index`}>

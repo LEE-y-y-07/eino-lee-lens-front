@@ -74,9 +74,13 @@ function ChatPanel({ repoId, docId }: { repoId: number; docId: number }) {
       // pick the most recent session if any, else create
       // (we rely on sessions state getting updated by loadSessions)
     })();
-  }, [chat]);
+  }, [chat.loadSessions]);
 
   // After sessions load, pick or create
+  // 注意：依赖项不能包含整个 chat 对象——useChat 每次渲染都返回新引用，
+  // 会让本 effect 在 currentSession setState 还没 flush 的瞬间被重复触发，
+  // 造成多次 connect / WebSocket 闪断。只列具体使用到的字段，
+  // selectSession / createSession 都是 useCallback 包装的稳定引用。
   useEffect(() => {
     if (chat.currentSession) return;
     if (chat.sessionsLoading) return;
@@ -86,7 +90,13 @@ function ChatPanel({ repoId, docId }: { repoId: number; docId: number }) {
     } else {
       void chat.createSession();
     }
-  }, [chat.sessions, chat.sessionsLoading, chat.currentSession, chat]);
+  }, [
+    chat.sessions,
+    chat.sessionsLoading,
+    chat.currentSession,
+    chat.selectSession,
+    chat.createSession,
+  ]);
 
   const connStatus = chat.connectionStatus;
 

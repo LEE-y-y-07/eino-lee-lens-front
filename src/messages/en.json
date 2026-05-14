@@ -99,7 +99,7 @@
     "confirmDelete": "Delete this repository? This cannot be undone.",
     "confirmPurge": "Purge local directory? Record is kept, you can re-clone.",
     "confirmClone": "Re-clone now? Local changes will be overwritten.",
-    "confirmUpgradeToDeep": "Upgrade to deep mode? All tasks will be reset and existing light-mode documents will be overwritten (no version kept). This cannot be undone.",
+    "confirmUpgradeToDeep": "Upgrade to deep mode? All tasks will be reset and rerun in deep mode. Existing light-mode documents will be auto-archived as previous versions (viewable from the per-doc \"version history\" panel, never deleted).",
     "backendNotReady": "Could not load. Is the backend running?",
     "notFound": "Repository not found",
     "noTasks": "No tasks yet — hit Run all tasks to start.",

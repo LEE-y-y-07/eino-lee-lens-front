@@ -53,21 +53,23 @@ import { toast } from 'sonner';
 const statusIcon: Record<TaskStatus, React.ReactNode> = {
   pending: <CircleDotIcon className="size-4 text-muted-foreground" />,
   queued: <ClockIcon className="size-4 text-amber-500" />,
-  running: <Loader2Icon className="size-4 animate-spin text-blue-500" />,
+  running: <Loader2Icon className="size-4 animate-spin text-sky-500" />,
   succeeded: <CheckCircle2Icon className="size-4 text-emerald-500" />,
   completed: <CheckCircle2Icon className="size-4 text-emerald-500" />,
   failed: <CircleXIcon className="size-4 text-destructive" />,
-  canceled: <PauseCircleIcon className="size-4 text-muted-foreground" />,
+  canceled: <CircleXIcon className="size-4 text-muted-foreground" />,
+  paused: <PauseCircleIcon className="size-4 text-violet-500" />,
 };
 
 const statusTone: Record<TaskStatus, string> = {
   pending: 'border',
   queued: 'bg-amber-500/10 text-amber-700 dark:text-amber-400',
-  running: 'bg-blue-500/10 text-blue-700 dark:text-blue-400',
+  running: 'bg-sky-500/10 text-sky-700 dark:text-sky-400 animate-pulse',
   succeeded: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
   completed: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
   failed: 'bg-destructive/10 text-destructive',
-  canceled: 'bg-muted text-muted-foreground',
+  canceled: 'bg-muted text-muted-foreground line-through decoration-muted-foreground/40',
+  paused: 'bg-violet-500/10 text-violet-700 dark:text-violet-400',
 };
 
 export function TaskList({ repoId, tasks, loading }: {

@@ -217,16 +217,6 @@ export function RepoActions({ repo }: { repo: Repository }) {
         </Link>
       </Button>
 
-      <Button
-        variant="outline"
-        onClick={() => analyzeDir.mutate()}
-        disabled={analyzeDir.isPending}
-        className="gap-1.5"
-      >
-        <FilePlus2Icon className="size-4" />
-        {t('analyzeDirectory')}
-      </Button>
-
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" size="icon">
@@ -234,6 +224,10 @@ export function RepoActions({ repo }: { repo: Repository }) {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-56">
+          <DropdownMenuItem onClick={() => analyzeDir.mutate()}>
+            <FilePlus2Icon className="mr-2 size-4" />
+            {t('analyzeDirectory')}
+          </DropdownMenuItem>
           <DropdownMenuItem onClick={() => analyzeDb.mutate()}>
             <DatabaseIcon className="mr-2 size-4" />
             {t('analyzeDatabase')}

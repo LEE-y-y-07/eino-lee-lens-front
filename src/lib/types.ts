@@ -59,7 +59,8 @@ export type TaskStatus =
   | 'succeeded'
   | 'completed'
   | 'failed'
-  | 'canceled';
+  | 'canceled'
+  | 'paused';
 
 export interface Document {
   id: number;

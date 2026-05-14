@@ -28,8 +28,28 @@ export function RepoMetaCard({ repo }: { repo: Repository | null | undefined }) 
       <CardHeader>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <CardTitle className="truncate text-xl">{repo.name}</CardTitle>
-            <CardDescription className="break-all">
+            <div className="flex flex-wrap items-center gap-2">
+              <CardTitle className="truncate text-2xl font-semibold tracking-tight">
+                {repo.name}
+              </CardTitle>
+              <Badge
+                variant="outline"
+                className={cn(
+                  'shrink-0',
+                  repo.generation_mode === 'deep'
+                    ? 'border-primary/40 text-primary'
+                    : 'text-muted-foreground'
+                )}
+                title={
+                  repo.generation_mode === 'deep'
+                    ? t('mode_deep_hint')
+                    : t('mode_light_hint')
+                }
+              >
+                {repo.generation_mode === 'deep' ? t('mode_deep') : t('mode_light')}
+              </Badge>
+            </div>
+            <CardDescription className="mt-1 break-all text-xs">
               <a
                 href={repo.url}
                 target="_blank"
@@ -40,27 +60,9 @@ export function RepoMetaCard({ repo }: { repo: Repository | null | undefined }) 
               </a>
             </CardDescription>
           </div>
-          <div className="flex shrink-0 items-center gap-2">
-            <Badge
-              variant="outline"
-              className={cn(
-                'gap-1',
-                repo.generation_mode === 'deep'
-                  ? 'border-primary/40 text-primary'
-                  : 'text-muted-foreground'
-              )}
-              title={
-                repo.generation_mode === 'deep'
-                  ? t('mode_deep_hint')
-                  : t('mode_light_hint')
-              }
-            >
-              {repo.generation_mode === 'deep' ? t('mode_deep') : t('mode_light')}
-            </Badge>
-            <Badge variant={statusVariant[repo.status] || 'outline'}>
-              {t(`status_${repo.status}` as 'status_pending')}
-            </Badge>
-          </div>
+          <Badge variant={statusVariant[repo.status] || 'outline'} className="shrink-0">
+            {t(`status_${repo.status}` as 'status_pending')}
+          </Badge>
         </div>
       </CardHeader>
       <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

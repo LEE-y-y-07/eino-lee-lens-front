@@ -37,13 +37,14 @@ import {
   NetworkIcon,
   PauseIcon,
   PlayIcon,
+  TrendingUpIcon,
   Trash2Icon,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { toast } from 'sonner';
 
-type ConfirmKey = 'delete' | 'purge' | 'clone' | null;
+type ConfirmKey = 'delete' | 'purge' | 'clone' | 'upgrade-to-deep' | null;
 
 export function RepoActions({ repo }: { repo: Repository }) {
   const t = useTranslations('Repo');
@@ -133,6 +134,17 @@ export function RepoActions({ repo }: { repo: Repository }) {
     },
     onError: onErr,
   });
+  const upgradeToDeep = useMutation({
+    mutationFn: () => repositoryApi.upgradeToDeep(repo.id),
+    onSuccess: () => {
+      toast.success(tCommon('success'));
+      qc.invalidateQueries({ queryKey: ['repository', repo.id] });
+      qc.invalidateQueries({ queryKey: ['tasks', repo.id] });
+      qc.invalidateQueries({ queryKey: ['task-stats', repo.id] });
+      setConfirm(null);
+    },
+    onError: onErr,
+  });
   const del = useMutation({
     mutationFn: () => repositoryApi.delete(repo.id),
     onSuccess: () => {
@@ -148,11 +160,13 @@ export function RepoActions({ repo }: { repo: Repository }) {
     delete: t('confirmDelete'),
     purge: t('confirmPurge'),
     clone: t('confirmClone'),
+    'upgrade-to-deep': t('confirmUpgradeToDeep'),
   };
   const confirmAction = () => {
     if (confirm === 'delete') del.mutate();
     else if (confirm === 'purge') purge.mutate();
     else if (confirm === 'clone') clone.mutate();
+    else if (confirm === 'upgrade-to-deep') upgradeToDeep.mutate();
   };
 
   return (
@@ -261,6 +275,12 @@ export function RepoActions({ repo }: { repo: Repository }) {
             <CloudDownloadIcon className="mr-2 size-4" />
             {t('clone')}
           </DropdownMenuItem>
+          {repo.generation_mode === 'light' && (
+            <DropdownMenuItem onClick={() => setConfirm('upgrade-to-deep')}>
+              <TrendingUpIcon className="mr-2 size-4" />
+              {t('upgradeToDeep')}
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem onClick={() => setConfirm('purge')}>
             <FolderOpenIcon className="mr-2 size-4" />
             {t('purgeLocal')}

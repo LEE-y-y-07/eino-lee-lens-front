@@ -89,6 +89,11 @@ export const repositoryApi = {
       `/api/repositories/${id}/incremental-analysis`,
       { method: 'POST' }
     ),
+  upgradeToDeep: (id: number) =>
+    request<{ message: string; reset: number; enqueue_err?: string }>(
+      `/api/repositories/${id}/upgrade-to-deep`,
+      { method: 'POST' }
+    ),
 };
 
 export const taskApi = {

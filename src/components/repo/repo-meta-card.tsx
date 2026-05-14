@@ -40,9 +40,27 @@ export function RepoMetaCard({ repo }: { repo: Repository | null | undefined }) 
               </a>
             </CardDescription>
           </div>
-          <Badge variant={statusVariant[repo.status] || 'outline'}>
-            {t(`status_${repo.status}` as 'status_pending')}
-          </Badge>
+          <div className="flex shrink-0 items-center gap-2">
+            <Badge
+              variant="outline"
+              className={cn(
+                'gap-1',
+                repo.generation_mode === 'deep'
+                  ? 'border-primary/40 text-primary'
+                  : 'text-muted-foreground'
+              )}
+              title={
+                repo.generation_mode === 'deep'
+                  ? t('mode_deep_hint')
+                  : t('mode_light_hint')
+              }
+            >
+              {repo.generation_mode === 'deep' ? t('mode_deep') : t('mode_light')}
+            </Badge>
+            <Badge variant={statusVariant[repo.status] || 'outline'}>
+              {t(`status_${repo.status}` as 'status_pending')}
+            </Badge>
+          </div>
         </div>
       </CardHeader>
       <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

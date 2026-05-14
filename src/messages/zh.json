@@ -111,6 +111,7 @@
     "status_completed": "完成",
     "status_failed": "失败",
     "status_canceled": "已取消",
+    "status_paused": "已暂停",
     "run": "运行",
     "retry": "重试",
     "cancel": "取消",

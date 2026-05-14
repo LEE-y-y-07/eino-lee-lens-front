@@ -111,6 +111,7 @@
     "status_completed": "Completed",
     "status_failed": "Failed",
     "status_canceled": "Canceled",
+    "status_paused": "Paused",
     "run": "Run",
     "retry": "Retry",
     "cancel": "Cancel",

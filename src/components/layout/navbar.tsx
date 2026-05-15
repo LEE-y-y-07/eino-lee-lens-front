@@ -23,15 +23,8 @@ import {
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-interface NavItem {
-  key: string;
-  href: string;
-}
-
-// 主导航：用户日常会用到的页面
-const NAV_ITEMS: NavItem[] = [{ key: 'home', href: '/' }];
-
-// 管理类入口收进右上齿轮 dropdown，避免顶栏一字排开
+// 管理类入口收进右上齿轮 dropdown，避免顶栏一字排开。
+// 主导航不再单独渲染"首页"——logo 本身就是回首页入口，避免冗余。
 const ADMIN_ITEMS: { key: string; href: string; icon: typeof SettingsIcon }[] = [
   { key: 'sync', href: '/sync', icon: DatabaseIcon },
   { key: 'mcp', href: '/mcp', icon: PlugIcon },
@@ -75,30 +68,6 @@ export function Navbar() {
                 {tBrand('name')}
               </span>
             </Link>
-
-            <ul className="hidden items-center gap-1 md:flex">
-              {NAV_ITEMS.map((item) => {
-                const active =
-                  item.href === '/'
-                    ? pathname === '/'
-                    : pathname.startsWith(item.href);
-                return (
-                  <li key={item.key}>
-                    <Link
-                      href={item.href}
-                      className={cn(
-                        'inline-flex items-center rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                        active
-                          ? 'bg-primary/10 text-primary'
-                          : 'text-muted-foreground hover:text-foreground'
-                      )}
-                    >
-                      {tNav(item.key as keyof IntlMessages['Nav'])}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
 
             <div className="flex items-center gap-1">
               {/* 管理类入口齿轮 dropdown：admin 当前页时齿轮按钮主色高亮 */}

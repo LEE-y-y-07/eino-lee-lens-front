@@ -9,7 +9,7 @@ import { Link } from '@/i18n/navigation';
 import { repositoryApi } from '@/lib/api';
 import type { RepoStatus, Repository } from '@/lib/types';
 import { useQuery } from '@tanstack/react-query';
-import { GitBranchIcon, GithubIcon } from 'lucide-react';
+import { GitBranchIcon, BookOpenIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 const statusVariant: Record<RepoStatus, 'default' | 'secondary' | 'destructive' | 'outline'> = {
@@ -58,7 +58,7 @@ export function RecentRepos() {
           <Card>
             <CardContent className="p-6">
               <EmptyState
-                icon={GithubIcon}
+                icon={BookOpenIcon}
                 title={t('recentReposEmpty')}
                 description={t('recentReposEmptyHint')}
               />

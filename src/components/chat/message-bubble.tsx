@@ -110,9 +110,13 @@ export function MessageBubble({
             </div>
           )}
           {isAssistant && message.isPlaceholder ? (
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Loader2Icon className="size-3.5 animate-spin" />
-              <span>…</span>
+            <div className="flex items-center gap-2 text-xs text-muted-foreground">
+              <span className="flex items-end gap-1">
+                <span className="size-1.5 animate-bounce rounded-full bg-primary/60 [animation-delay:-0.3s]" />
+                <span className="size-1.5 animate-bounce rounded-full bg-primary/60 [animation-delay:-0.15s]" />
+                <span className="size-1.5 animate-bounce rounded-full bg-primary/60" />
+              </span>
+              <span>{tChat('thinking')}</span>
             </div>
           ) : message.content ? (
             <>

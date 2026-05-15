@@ -1,10 +1,11 @@
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Link } from '@/i18n/navigation';
 import type { Document } from '@/lib/types';
-import { FileTextIcon } from 'lucide-react';
+import { FileTextIcon, FolderOpenIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 export function DocumentList({
@@ -38,9 +39,12 @@ export function DocumentList({
           </div>
         )}
         {!loading && items.length === 0 && (
-          <div className="py-8 text-center text-sm text-muted-foreground">
-            {tRepo('noDocuments')}
-          </div>
+          <EmptyState
+            compact
+            icon={FolderOpenIcon}
+            title={tRepo('noDocuments')}
+            description={tRepo('noDocumentsHint')}
+          />
         )}
         {!loading && items.length > 0 && (
           <ul className="divide-y">

@@ -3,12 +3,13 @@
 import { Container } from '@/components/layout/container';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Link } from '@/i18n/navigation';
 import { repositoryApi } from '@/lib/api';
 import type { RepoStatus, Repository } from '@/lib/types';
 import { useQuery } from '@tanstack/react-query';
-import { GitBranchIcon } from 'lucide-react';
+import { GitBranchIcon, GithubIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 const statusVariant: Record<RepoStatus, 'default' | 'secondary' | 'destructive' | 'outline'> = {
@@ -55,8 +56,12 @@ export function RecentRepos() {
 
         {data && data.length === 0 && (
           <Card>
-            <CardContent className="flex items-center justify-center py-10 text-sm text-muted-foreground">
-              {t('recentReposEmpty')}
+            <CardContent className="p-6">
+              <EmptyState
+                icon={GithubIcon}
+                title={t('recentReposEmpty')}
+                description={t('recentReposEmptyHint')}
+              />
             </CardContent>
           </Card>
         )}

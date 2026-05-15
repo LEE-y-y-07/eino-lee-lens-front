@@ -1,7 +1,9 @@
 'use client';
 
 import { MessageBubble } from '@/components/chat/message-bubble';
+import { EmptyState } from '@/components/ui/empty-state';
 import type { ChatMessage } from '@/lib/types';
+import { MessageSquareIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useRef } from 'react';
 
@@ -40,8 +42,12 @@ export function MessageList({
 
   if (messages.length === 0) {
     return (
-      <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
-        {t('emptyConversation')}
+      <div className="flex h-full items-center justify-center">
+        <EmptyState
+          icon={MessageSquareIcon}
+          title={t('emptyConversation')}
+          description={t('emptyConversationHint')}
+        />
       </div>
     );
   }

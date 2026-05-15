@@ -64,7 +64,8 @@
     "feature6Title": "MCP-ready",
     "feature6Desc": "Streamable HTTP MCP Server exposes repo docs as tools for AI agents.",
     "recentReposTitle": "Recent repositories",
-    "recentReposEmpty": "No repositories yet — add one above to get started.",
+    "recentReposEmpty": "No repositories yet",
+    "recentReposEmptyHint": "Paste a Git URL above and pick a mode to start your first analysis.",
     "recentReposError": "Could not load repositories. Is the backend running?"
   },
   "Repo": {
@@ -107,8 +108,10 @@
     "confirmUpgradeToDeep": "Upgrade to deep mode? Deep and light are independent pipelines: the current task list will be cleared and the repository will be re-analyzed under deep prompts (chapter structure and granularity may differ from light). Light-generated documents are auto-archived as previous versions (viewable from the per-doc \"version history\" panel, never deleted), but they no longer appear in the main outline.",
     "backendNotReady": "Could not load. Is the backend running?",
     "notFound": "Repository not found",
-    "noTasks": "No tasks yet — hit Run all tasks to start.",
-    "noDocuments": "No documents yet"
+    "noTasks": "No tasks yet",
+    "noTasksHint": "Hit \"Run all tasks\" and let the AI start analyzing this repo.",
+    "noDocuments": "No documents yet",
+    "noDocumentsHint": "Generated docs will appear here once tasks finish."
   },
   "Task": {
     "status_pending": "Pending",
@@ -165,11 +168,13 @@
     "noSessions": "No sessions yet",
     "untitled": "Untitled",
     "placeholder": "Ask anything · Shift+Enter for newline",
-    "emptyConversation": "Ask anything about this repo.",
+    "emptyConversation": "Start a conversation",
+    "emptyConversationHint": "Ask anything about this repo — e.g. \"what's the core architecture\" or \"how does it talk to module X\".",
     "loadingMessages": "Loading messages…",
     "connecting": "Connecting",
     "connected": "Connected",
     "disconnected": "Disconnected",
+    "thinking": "Thinking",
     "pickOrCreate": "Pick a session on the left, or start a new one.",
     "confirmDelete": "Delete this session?",
     "enter": "Enter chat",

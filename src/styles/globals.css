@@ -360,3 +360,24 @@ html body[data-scroll-locked] {
 .dark .markdown-body .hljs-variable,
 .dark .markdown-body .hljs-template-variable { color: oklch(0.78 0.15 210); }
 .dark .markdown-body .hljs-tag { color: oklch(0.78 0.15 20); }
+
+/* ── Dark mode: 提升 markdown 容器对比度 ──
+   light 下 muted/30% 斑马线和 blockquote 背景在 dark 下偏弱，
+   下面这些规则单独把暗色下的 mix 比例调高，
+   保证表格条纹、引用块、inline code 在暗色下也能看清边界 */
+.dark .markdown-body tbody tr:nth-child(even) {
+  background: color-mix(in oklch, var(--muted) 60%, transparent);
+}
+.dark .markdown-body thead th {
+  background: color-mix(in oklch, var(--muted) 80%, transparent);
+}
+.dark .markdown-body blockquote {
+  background: color-mix(in oklch, var(--muted) 70%, transparent);
+  border-left-color: var(--primary);
+}
+.dark .markdown-body :not(pre) > code {
+  background: color-mix(in oklch, var(--muted) 85%, transparent);
+}
+.dark .markdown-body hr {
+  border-top-color: oklch(1 0 0 / 15%);
+}

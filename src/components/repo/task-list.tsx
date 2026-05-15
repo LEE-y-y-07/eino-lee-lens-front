@@ -20,6 +20,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   Table,
@@ -38,6 +39,7 @@ import {
   CircleDotIcon,
   CircleXIcon,
   ClockIcon,
+  ListTodoIcon,
   Loader2Icon,
   MoreVerticalIcon,
   PauseCircleIcon,
@@ -143,9 +145,12 @@ export function TaskList({ repoId, tasks, loading }: {
           </div>
         )}
         {!loading && (!tasks || tasks.length === 0) && (
-          <div className="py-10 text-center text-sm text-muted-foreground">
-            {tRepo('noTasks')}
-          </div>
+          <EmptyState
+            compact
+            icon={ListTodoIcon}
+            title={tRepo('noTasks')}
+            description={tRepo('noTasksHint')}
+          />
         )}
         {!loading && tasks && tasks.length > 0 && (
           <div className="overflow-x-auto">

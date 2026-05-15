@@ -64,7 +64,8 @@
     "feature6Title": "MCP 集成",
     "feature6Desc": "Streamable HTTP MCP Server，暴露仓库文档为 AI 工具可用的接口。",
     "recentReposTitle": "最近解读的仓库",
-    "recentReposEmpty": "还没有解读过任何仓库，从上方添加一个开始吧。",
+    "recentReposEmpty": "还没解读过任何仓库",
+    "recentReposEmptyHint": "在上方粘贴一个 Git URL，挑一种解读模式开始你的第一次解读。",
     "recentReposError": "无法加载仓库列表，请检查后端服务是否启动。"
   },
   "Repo": {
@@ -107,8 +108,10 @@
     "confirmUpgradeToDeep": "确认升级到深度模式？deep 与 light 是两套独立流程：当前任务列表会被清空，仓库会按 deep 风格重新分析，章节结构和粒度可能与 light 不同。light 生成的文档会自动保留为旧版本（可在文档详情的「历史版本」查看，不会丢失），但不再出现在主目录里。",
     "backendNotReady": "无法加载，后端可能未启动。",
     "notFound": "仓库不存在",
-    "noTasks": "暂无任务，点击 “执行所有任务” 开始解读。",
-    "noDocuments": "暂无文档"
+    "noTasks": "暂无任务",
+    "noTasksHint": "点击「执行所有任务」让 AI 开始解读这个仓库。",
+    "noDocuments": "暂无文档",
+    "noDocumentsHint": "任务跑完后，生成的文档会出现在这里。"
   },
   "Task": {
     "status_pending": "待运行",
@@ -165,11 +168,13 @@
     "noSessions": "暂无会话",
     "untitled": "未命名",
     "placeholder": "问点什么… Shift+Enter 换行",
-    "emptyConversation": "问问这个仓库的任何事。",
+    "emptyConversation": "开始一段对话",
+    "emptyConversationHint": "问问这个仓库的任何事 —— 比如「核心架构是什么」「跟 X 模块怎么对接」。",
     "loadingMessages": "载入消息中…",
     "connecting": "连接中",
     "connected": "已连接",
     "disconnected": "已断开",
+    "thinking": "思考中",
     "pickOrCreate": "选择左侧会话，或新建一个。",
     "confirmDelete": "确认删除该会话？",
     "enter": "进入对话",

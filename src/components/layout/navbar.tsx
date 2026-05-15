@@ -18,6 +18,7 @@ import {
   DatabaseIcon,
   KeyRoundIcon,
   MailIcon,
+  MenuIcon,
   PlugIcon,
   SettingsIcon,
 } from 'lucide-react';
@@ -84,7 +85,7 @@ export function Navbar() {
                     title={tCommon('manage')}
                     aria-label={tCommon('manage')}
                   >
-                    <SettingsIcon className="size-4" />
+                    <MenuIcon className="size-4" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-44">

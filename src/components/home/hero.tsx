@@ -1,6 +1,7 @@
 'use client';
 
 import { Container } from '@/components/layout/container';
+import { Logo } from '@/components/layout/logo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useRouter } from '@/i18n/navigation';
@@ -48,10 +49,11 @@ export function Hero() {
     <section className="relative overflow-hidden pt-16 pb-24 sm:pt-24 sm:pb-32">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 [background:radial-gradient(circle_at_50%_-10%,oklch(0.488_0.217_264.376/0.18),transparent_50%)]"
+        className="pointer-events-none absolute inset-0 -z-10 [background:radial-gradient(circle_at_50%_-10%,oklch(0.58_0.18_215/0.18),transparent_50%)]"
       />
       <Container className="flex flex-col items-center text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border bg-muted/50 px-3 py-1 text-xs font-medium text-muted-foreground">
+        <Logo className="size-16 drop-shadow-md sm:size-20" />
+        <div className="mt-6 inline-flex items-center gap-2 rounded-full border bg-muted/50 px-3 py-1 text-xs font-medium text-muted-foreground">
           <SparklesIcon className="size-3.5 text-primary" />
           {tBrand('tagline')}
         </div>

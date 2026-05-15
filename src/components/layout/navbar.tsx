@@ -5,10 +5,22 @@ import { Container } from '@/components/layout/container';
 import { ModeSwitcher } from '@/components/layout/mode-switcher';
 import { LocaleSwitcher } from '@/components/layout/locale-switcher';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Link, usePathname } from '@/i18n/navigation';
 import { useScroll } from '@/hooks/use-scroll';
 import { cn } from '@/lib/utils';
-import { MailIcon } from 'lucide-react';
+import {
+  DatabaseIcon,
+  KeyRoundIcon,
+  MailIcon,
+  PlugIcon,
+  SettingsIcon,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 interface NavItem {
@@ -16,12 +28,15 @@ interface NavItem {
   href: string;
 }
 
-const NAV_ITEMS: NavItem[] = [
-  { key: 'home', href: '/' },
-  { key: 'sync', href: '/sync' },
-  { key: 'mcp', href: '/mcp' },
-  { key: 'apiKeys', href: '/api-keys' },
-  { key: 'settings', href: '/settings' },
+// 主导航：用户日常会用到的页面
+const NAV_ITEMS: NavItem[] = [{ key: 'home', href: '/' }];
+
+// 管理类入口收进右上齿轮 dropdown，避免顶栏一字排开
+const ADMIN_ITEMS: { key: string; href: string; icon: typeof SettingsIcon }[] = [
+  { key: 'sync', href: '/sync', icon: DatabaseIcon },
+  { key: 'mcp', href: '/mcp', icon: PlugIcon },
+  { key: 'apiKeys', href: '/api-keys', icon: KeyRoundIcon },
+  { key: 'settings', href: '/settings', icon: SettingsIcon },
 ];
 
 export function Navbar() {
@@ -50,14 +65,18 @@ export function Navbar() {
             aria-label="Main navigation"
             className="flex items-center justify-between gap-4"
           >
-            <Link href="/" aria-label="Home" className="flex items-center gap-2 shrink-0">
+            <Link
+              href="/"
+              aria-label="Home"
+              className="flex shrink-0 items-center gap-2"
+            >
               <Logo />
               <span className="text-lg font-semibold tracking-tight">
                 {tBrand('name')}
               </span>
             </Link>
 
-            <ul className="hidden md:flex items-center gap-1">
+            <ul className="hidden items-center gap-1 md:flex">
               {NAV_ITEMS.map((item) => {
                 const active =
                   item.href === '/'
@@ -68,9 +87,10 @@ export function Navbar() {
                     <Link
                       href={item.href}
                       className={cn(
-                        'inline-flex items-center rounded-md px-3 py-2 text-sm font-medium',
-                        'text-muted-foreground transition-colors hover:text-foreground',
-                        active && 'text-foreground'
+                        'inline-flex items-center rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                        active
+                          ? 'bg-primary/10 text-primary'
+                          : 'text-muted-foreground hover:text-foreground'
                       )}
                     >
                       {tNav(item.key as keyof IntlMessages['Nav'])}
@@ -81,6 +101,43 @@ export function Navbar() {
             </ul>
 
             <div className="flex items-center gap-1">
+              {/* 管理类入口齿轮 dropdown：admin 当前页时齿轮按钮主色高亮 */}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className={cn(
+                      'size-8',
+                      ADMIN_ITEMS.some((it) => pathname.startsWith(it.href)) &&
+                        'text-primary'
+                    )}
+                    title={tCommon('manage')}
+                    aria-label={tCommon('manage')}
+                  >
+                    <SettingsIcon className="size-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-44">
+                  {ADMIN_ITEMS.map((item) => {
+                    const Icon = item.icon;
+                    const active = pathname.startsWith(item.href);
+                    return (
+                      <DropdownMenuItem
+                        key={item.key}
+                        asChild
+                        className={cn(active && 'text-primary')}
+                      >
+                        <Link href={item.href}>
+                          <Icon className="mr-2 size-4" />
+                          {tNav(item.key as keyof IntlMessages['Nav'])}
+                        </Link>
+                      </DropdownMenuItem>
+                    );
+                  })}
+                </DropdownMenuContent>
+              </DropdownMenu>
+
               <ModeSwitcher />
               <LocaleSwitcher />
               <Button
@@ -88,11 +145,10 @@ export function Navbar() {
                 variant="ghost"
                 size="icon"
                 className="size-8"
+                title={tCommon('contact')}
                 aria-label={tCommon('contact')}
               >
-                <a
-                  href="mailto:lyyitcode@163.com?subject=LeeLens%20%E5%8F%8D%E9%A6%88"
-                >
+                <a href="mailto:lyyitcode@163.com?subject=LeeLens%20%E5%8F%8D%E9%A6%88">
                   <MailIcon className="size-4" />
                 </a>
               </Button>

@@ -9,7 +9,20 @@ export function Logo({ className }: { className?: string }) {
       className={cn('size-8', className)}
       aria-label="LeeLens Logo"
     >
-      <rect width="32" height="32" rx="7" fill="oklch(0.488 0.217 264.376)" />
+      <defs>
+        <linearGradient
+          id="leelens-logo-grad"
+          x1="0"
+          y1="0"
+          x2="32"
+          y2="32"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="oklch(0.65 0.18 200)" />
+          <stop offset="100%" stopColor="oklch(0.5 0.2 230)" />
+        </linearGradient>
+      </defs>
+      <rect width="32" height="32" rx="7" fill="url(#leelens-logo-grad)" />
       <text
         x="16"
         y="21.5"

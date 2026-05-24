@@ -44,12 +44,14 @@ export function Navbar() {
     <header
       className={cn(
         'sticky inset-x-0 top-0 z-40 py-3 transition-all duration-300',
-        scrolled && 'border-b'
+        // 滚动后：仅靠 ::after 的渐变 1px 描边代替死板 border-b
+        scrolled && 'after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-border after:to-transparent'
       )}
     >
       {scrolled && (
         <div
-          className="absolute inset-0 z-0 bg-background/70 backdrop-blur-md"
+          // 玻璃层：bg/65 + saturate 拉满 + 较强 blur，靠近一线产品（Linear / Vercel）的质感
+          className="absolute inset-0 z-0 bg-background/65 backdrop-blur-xl backdrop-saturate-150"
           aria-hidden="true"
         />
       )}

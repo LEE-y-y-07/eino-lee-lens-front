@@ -98,6 +98,38 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* ── 浮动卡片专用动画：fade-up（滚动入场）/ shimmer（按钮光扫）/ float（轻微飘动） ── */
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
 }
 
 :root {
@@ -137,29 +169,34 @@
   --font-serif: var(--font-noto-serif);
   --font-mono: var(--font-noto-sans-mono);
   --radius: 0.625rem;
-  --shadow-2xs: 0px 4px 8px 0px hsl(0 0% 0% / 0.03);
-  --shadow-xs: 0px 4px 8px 0px hsl(0 0% 0% / 0.03);
+  /* ── shadow：克制商务路线，分层阴影（Linear / Stripe 风），近距 + 远距叠加 ── */
+  --shadow-2xs: 0 1px 1px hsl(220 30% 10% / 0.025);
+  --shadow-xs:
+    0 1px 2px hsl(220 30% 10% / 0.04), 0 1px 1px hsl(220 30% 10% / 0.02);
   --shadow-sm:
-    0px 4px 8px 0px hsl(0 0% 0% / 0.05), 0px 1px 2px -1px hsl(0 0% 0% / 0.05);
+    0 1px 2px hsl(220 30% 10% / 0.05), 0 2px 4px -1px hsl(220 30% 10% / 0.04);
   --shadow:
-    0px 4px 8px 0px hsl(0 0% 0% / 0.05), 0px 1px 2px -1px hsl(0 0% 0% / 0.05);
+    0 2px 4px hsl(220 30% 10% / 0.04), 0 4px 8px -2px hsl(220 30% 10% / 0.06);
   --shadow-md:
-    0px 4px 8px 0px hsl(0 0% 0% / 0.05), 0px 2px 4px -1px hsl(0 0% 0% / 0.05);
+    0 4px 6px -1px hsl(220 30% 10% / 0.05), 0 8px 16px -4px hsl(220 30% 10% / 0.08);
   --shadow-lg:
-    0px 4px 8px 0px hsl(0 0% 0% / 0.05), 0px 4px 6px -1px hsl(0 0% 0% / 0.05);
+    0 8px 16px -4px hsl(220 30% 10% / 0.06),
+    0 16px 32px -8px hsl(220 30% 10% / 0.1);
   --shadow-xl:
-    0px 4px 8px 0px hsl(0 0% 0% / 0.05), 0px 8px 10px -1px hsl(0 0% 0% / 0.05);
-  --shadow-2xl: 0px 4px 8px 0px hsl(0 0% 0% / 0.13);
+    0 12px 24px -6px hsl(220 30% 10% / 0.08),
+    0 24px 48px -12px hsl(220 30% 10% / 0.12);
+  --shadow-2xl: 0 32px 64px -16px hsl(220 30% 10% / 0.18);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
+  /* dark：从纯黑改为深蓝灰，规避"廉价感"，与青蓝主色更协调 */
+  --background: oklch(0.17 0.012 240);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  --card: oklch(0.215 0.015 240);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.215 0.015 240);
   --popover-foreground: oklch(0.985 0 0);
   /* dark primary：暗色下青蓝稍亮一档，确保按钮可见性 */
   --primary: oklch(0.72 0.15 210);
@@ -192,19 +229,23 @@
   --font-serif: var(--font-noto-serif);
   --font-mono: var(--font-noto-sans-mono);
   --radius: 0.5rem;
-  --shadow-2xs: 0px 4px 8px 0px hsl(0 0% 0% / 0.05);
-  --shadow-xs: 0px 4px 8px 0px hsl(0 0% 0% / 0.05);
+  /* dark shadow：用更深的色相 + 更大扩散，让浮起层在深色画布上仍可读 */
+  --shadow-2xs: 0 1px 2px hsl(220 60% 4% / 0.4);
+  --shadow-xs:
+    0 1px 2px hsl(220 60% 4% / 0.45), 0 1px 1px hsl(220 60% 4% / 0.3);
   --shadow-sm:
-    0px 4px 8px 0px hsl(0 0% 0% / 0.1), 0px 1px 2px -1px hsl(0 0% 0% / 0.1);
+    0 2px 4px hsl(220 60% 4% / 0.4), 0 1px 2px hsl(220 60% 4% / 0.3);
   --shadow:
-    0px 4px 8px 0px hsl(0 0% 0% / 0.1), 0px 1px 2px -1px hsl(0 0% 0% / 0.1);
+    0 4px 8px hsl(220 60% 4% / 0.45), 0 2px 4px hsl(220 60% 4% / 0.3);
   --shadow-md:
-    0px 4px 8px 0px hsl(0 0% 0% / 0.1), 0px 2px 4px -1px hsl(0 0% 0% / 0.1);
+    0 6px 12px hsl(220 60% 4% / 0.5), 0 8px 16px -4px hsl(220 60% 4% / 0.4);
   --shadow-lg:
-    0px 4px 8px 0px hsl(0 0% 0% / 0.1), 0px 4px 6px -1px hsl(0 0% 0% / 0.1);
+    0 12px 24px hsl(220 60% 4% / 0.55),
+    0 16px 32px -8px hsl(220 60% 4% / 0.45);
   --shadow-xl:
-    0px 4px 8px 0px hsl(0 0% 0% / 0.1), 0px 8px 10px -1px hsl(0 0% 0% / 0.1);
-  --shadow-2xl: 0px 4px 8px 0px hsl(0 0% 0% / 0.25);
+    0 16px 32px hsl(220 60% 4% / 0.6),
+    0 24px 48px -12px hsl(220 60% 4% / 0.5);
+  --shadow-2xl: 0 32px 64px -16px hsl(220 60% 4% / 0.7);
 }
 
 /*
@@ -380,4 +421,199 @@ html body[data-scroll-locked] {
 }
 .dark .markdown-body hr {
   border-top-color: oklch(1 0 0 / 15%);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   浮动卡片 / 商务氛围 工具系统
+   设计原则（克制商务路线 · Linear / Stripe / Vercel 风）：
+   - 静态：1px 内描边 + 极弱多层阴影 + 顶部 1px 高光线，让卡片"贴"在画布上
+   - hover：轻浮起 4px、阴影加深、边框主色化、内嵌 spotlight 光斑跟随鼠标
+   - 鼠标位置通过 --mx / --my 由 JS 写入（card.tsx onMouseMove），CSS 消费
+   ───────────────────────────────────────────────────────────── */
+
+/* 全站氛围背景：网格 + 顶部柔和光晕（fixed 层，所有页面共享） */
+.bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      color-mix(in oklch, var(--primary) 18%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 90% 110%,
+      color-mix(in oklch, var(--primary) 10%, transparent),
+      transparent 60%
+    );
+}
+.bg-canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, color-mix(in oklch, var(--foreground) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 5%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 80%);
+}
+.dark .bg-canvas {
+  background:
+    radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      color-mix(in oklch, var(--primary) 22%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 90% 110%,
+      color-mix(in oklch, var(--primary) 14%, transparent),
+      transparent 60%
+    );
+}
+.dark .bg-canvas::before {
+  background-image:
+    linear-gradient(to right, oklch(1 0 0 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(1 0 0 / 0.04) 1px, transparent 1px);
+}
+
+/* 渐变标题文字 —— 商务克制：foreground → primary，不抢戏 */
+.text-gradient-brand {
+  background-image: linear-gradient(
+    135deg,
+    var(--foreground) 0%,
+    color-mix(in oklch, var(--foreground) 70%, var(--primary)) 50%,
+    var(--primary) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 浮起卡片基础样式：所有页面统一调用
+   - 鼠标进入后 transform / shadow 变化在 280ms ease 内完成
+   - ::before 是顶部 1px 高光线
+   - ::after 是 spotlight 光斑（默认透明，hover 时显示） */
+.floating-card {
+  position: relative;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease;
+  box-shadow: var(--shadow-xs);
+}
+.floating-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklch, var(--foreground) 8%, transparent),
+    transparent 30%
+  );
+  opacity: 0.5;
+  mask-image: linear-gradient(to bottom, black, transparent 30%);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 30%);
+  z-index: 1;
+}
+.dark .floating-card::before {
+  background: linear-gradient(
+    to bottom,
+    oklch(1 0 0 / 0.08),
+    transparent 30%
+  );
+}
+.floating-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    400px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in oklch, var(--primary) 14%, transparent),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 280ms ease;
+  z-index: 1;
+}
+.floating-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: color-mix(in oklch, var(--primary) 35%, var(--border));
+}
+.floating-card:hover::after {
+  opacity: 1;
+}
+/* 卡片内容必须高于装饰层（::before / ::after） */
+.floating-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* 滚动入场：fade-up + 错峰 stagger（用 nth-child 控制延迟） */
+.stagger-fade-up > * {
+  animation: var(--animate-fade-up);
+  animation-delay: calc(var(--stagger, 60ms) * var(--i, 0));
+}
+.stagger-fade-up > *:nth-child(1) { --i: 0; }
+.stagger-fade-up > *:nth-child(2) { --i: 1; }
+.stagger-fade-up > *:nth-child(3) { --i: 2; }
+.stagger-fade-up > *:nth-child(4) { --i: 3; }
+.stagger-fade-up > *:nth-child(5) { --i: 4; }
+.stagger-fade-up > *:nth-child(6) { --i: 5; }
+.stagger-fade-up > *:nth-child(7) { --i: 6; }
+.stagger-fade-up > *:nth-child(8) { --i: 7; }
+.stagger-fade-up > *:nth-child(9) { --i: 8; }
+
+/* 主按钮 sheen 光扫 —— 配合 .btn-sheen 类使用 */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    color-mix(in oklch, white 70%, transparent) 50%,
+    transparent 65%
+  );
+  background-size: 200% 100%;
+  background-position: -200% 0;
+  pointer-events: none;
+  transition: background-position 800ms ease;
+}
+.btn-sheen:hover::after {
+  background-position: 200% 0;
+}
+
+/* 状态点 —— 替代单纯 Badge 的死板 */
+.status-dot {
+  position: relative;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: currentColor;
+}
+.status-dot.is-pulse::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  background: currentColor;
+  opacity: 0.4;
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(2.4); opacity: 0; }
 }

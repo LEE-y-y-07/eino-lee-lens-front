@@ -26,16 +26,18 @@ export async function Features() {
     <section className="py-16 sm:py-20">
       <Container>
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl text-gradient-brand">
             {t('featuresTitle')}
           </h2>
           <p className="mt-3 text-muted-foreground">{t('featuresSubtitle')}</p>
         </div>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {/* stagger-fade-up：6 张卡片错峰入场 */}
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 stagger-fade-up">
           {items.map(({ icon: Icon, key }) => (
-            <Card key={key} className="transition-shadow hover:shadow-md">
+            <Card key={key}>
               <CardHeader>
-                <div className="mb-3 inline-flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                {/* icon 容器：渐变底 + 内描边，提升精致度 */}
+                <div className="mb-3 inline-flex size-10 items-center justify-center rounded-lg bg-gradient-to-br from-primary/15 to-primary/5 text-primary ring-1 ring-inset ring-primary/20">
                   <Icon className="size-5" />
                 </div>
                 <CardTitle className="text-lg">

@@ -1,40 +1,49 @@
 import { cn } from '@/lib/utils';
 
+/**
+ * LeeLens Logo
+ * - 几何含义：垂直书脊（spine）+ 透镜圆环（lens）+ 焦点小圆 → "为代码本撰写的透视镜"
+ * - 配色绑定主题色，深浅色自动适配
+ * - 静态、无渐变（去除 AI 工具典型紫蓝渐变感），通过留白与节奏表达精致
+ */
 export function Logo({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 32 32"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={cn('size-8', className)}
+      className={cn('size-8 text-primary', className)}
       aria-label="LeeLens Logo"
     >
-      <defs>
-        <linearGradient
-          id="leelens-logo-grad"
-          x1="0"
-          y1="0"
-          x2="32"
-          y2="32"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stopColor="oklch(0.65 0.18 200)" />
-          <stop offset="100%" stopColor="oklch(0.5 0.2 230)" />
-        </linearGradient>
-      </defs>
-      <rect width="32" height="32" rx="7" fill="url(#leelens-logo-grad)" />
-      <text
-        x="16"
-        y="21.5"
-        textAnchor="middle"
-        fontFamily="system-ui, sans-serif"
-        fontWeight="700"
-        fontSize="13"
-        letterSpacing="-0.5"
-        fill="white"
-      >
-        LL
-      </text>
+      {/* 书脊：左侧 1px 立柱，象征书本/代码仓库 */}
+      <rect
+        x="6"
+        y="5"
+        width="2"
+        height="22"
+        rx="1"
+        fill="currentColor"
+      />
+      {/* 透镜外环 */}
+      <circle
+        cx="20"
+        cy="16"
+        r="7.5"
+        stroke="currentColor"
+        strokeWidth="1.75"
+      />
+      {/* 焦点 */}
+      <circle cx="20" cy="16" r="2" fill="currentColor" />
+      {/* 透镜手柄 —— 在书脊与透镜之间形成"伸出"的视觉关系 */}
+      <line
+        x1="14"
+        y1="22"
+        x2="9"
+        y2="27"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }

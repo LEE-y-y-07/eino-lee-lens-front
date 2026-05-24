@@ -24,8 +24,6 @@ import {
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-// 管理类入口收进右上齿轮 dropdown，避免顶栏一字排开。
-// 主导航不再单独渲染"首页"——logo 本身就是回首页入口，避免冗余。
 const ADMIN_ITEMS: { key: string; href: string; icon: typeof SettingsIcon }[] = [
   { key: 'sync', href: '/sync', icon: DatabaseIcon },
   { key: 'mcp', href: '/mcp', icon: PlugIcon },
@@ -37,21 +35,30 @@ export function Navbar() {
   const tBrand = useTranslations('Brand');
   const tNav = useTranslations('Nav');
   const tCommon = useTranslations('Common');
+  const tEditorial = useTranslations('Editorial');
   const pathname = usePathname();
   const scrolled = useScroll(20);
+
+  // 期号：用日期作为"刊号"，提升编辑感（每天看像一份日报）
+  const issueLabel = new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: '2-digit',
+  })
+    .format(new Date())
+    .toUpperCase();
 
   return (
     <header
       className={cn(
-        'sticky inset-x-0 top-0 z-40 py-3 transition-all duration-300',
-        // 滚动后：仅靠 ::after 的渐变 1px 描边代替死板 border-b
-        scrolled && 'after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-border after:to-transparent'
+        'sticky inset-x-0 top-0 z-40 transition-all duration-300',
+        scrolled &&
+          'after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-border after:to-transparent',
       )}
     >
       {scrolled && (
         <div
-          // 玻璃层：bg/65 + saturate 拉满 + 较强 blur，靠近一线产品（Linear / Vercel）的质感
-          className="absolute inset-0 z-0 bg-background/65 backdrop-blur-xl backdrop-saturate-150"
+          className="absolute inset-0 z-0 bg-background/70 backdrop-blur-xl backdrop-saturate-150"
           aria-hidden="true"
         />
       )}
@@ -59,21 +66,29 @@ export function Navbar() {
         <Container>
           <nav
             aria-label="Main navigation"
-            className="flex items-center justify-between gap-4"
+            className="flex items-center justify-between gap-4 py-3"
           >
             <Link
               href="/"
               aria-label="Home"
-              className="flex shrink-0 items-center gap-2"
+              className="group flex shrink-0 items-baseline gap-3"
             >
-              <Logo />
-              <span className="text-lg font-semibold tracking-tight">
+              <Logo className="size-7 self-center transition-transform group-hover:rotate-[-6deg]" />
+              <span className="font-serif-display text-xl leading-none tracking-tight">
                 {tBrand('name')}
+              </span>
+              {/* 刊号：右侧细分隔 + 大写 mono 标签，营造刊物质感 */}
+              <span
+                aria-hidden
+                className="hidden items-center gap-2 pl-3 ml-1 border-l border-border/60 sm:flex"
+              >
+                <span className="font-numeric text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                  {tEditorial('issue')} · {issueLabel}
+                </span>
               </span>
             </Link>
 
             <div className="flex items-center gap-1">
-              {/* 管理类入口齿轮 dropdown：admin 当前页时齿轮按钮主色高亮 */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button
@@ -82,7 +97,7 @@ export function Navbar() {
                     className={cn(
                       'size-8',
                       ADMIN_ITEMS.some((it) => pathname.startsWith(it.href)) &&
-                        'text-primary'
+                        'text-primary',
                     )}
                     title={tCommon('manage')}
                     aria-label={tCommon('manage')}

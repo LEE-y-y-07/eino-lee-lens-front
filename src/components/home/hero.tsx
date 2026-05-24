@@ -46,25 +46,35 @@ export function Hero() {
   };
 
   return (
-    <section className="relative overflow-hidden pt-16 pb-24 sm:pt-24 sm:pb-32">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 [background:radial-gradient(circle_at_50%_-10%,oklch(0.58_0.18_215/0.18),transparent_50%)]"
-      />
+    <section className="relative pt-16 pb-24 sm:pt-24 sm:pb-32">
       <Container className="flex flex-col items-center text-center">
-        <Logo className="size-16 drop-shadow-md sm:size-20" />
-        <div className="mt-6 inline-flex items-center gap-2 rounded-full border bg-muted/50 px-3 py-1 text-xs font-medium text-muted-foreground">
+        {/* logo 加缓慢 float 呼吸动画 */}
+        <Logo className="size-16 drop-shadow-md sm:size-20 [animation:var(--animate-float)]" />
+
+        {/* 品牌 tagline pill：玻璃质感 + 主色 dot */}
+        <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/60 px-3.5 py-1 text-xs font-medium text-muted-foreground shadow-xs backdrop-blur-sm">
           <SparklesIcon className="size-3.5 text-primary" />
           {tBrand('tagline')}
         </div>
-        <h1 className="mt-6 text-balance text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+
+        {/* 标题用渐变文字 + fade-up 入场 */}
+        <h1
+          className="mt-7 max-w-4xl text-balance text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl text-gradient-brand [animation:var(--animate-fade-up)]"
+        >
           {tHome('heroTitle')}
         </h1>
-        <p className="mt-5 max-w-2xl text-balance text-base text-muted-foreground sm:text-lg">
+        <p
+          className="mt-5 max-w-2xl text-balance text-base text-muted-foreground sm:text-lg [animation:var(--animate-fade-up)]"
+          style={{ animationDelay: '80ms' }}
+        >
           {tHome('heroSubtitle')}
         </p>
 
-        <form onSubmit={submit} className="mt-10 flex w-full max-w-2xl flex-col gap-4">
+        <form
+          onSubmit={submit}
+          className="mt-10 flex w-full max-w-2xl flex-col gap-4 [animation:var(--animate-fade-up)]"
+          style={{ animationDelay: '160ms' }}
+        >
           <Input
             type="url"
             required
@@ -72,7 +82,7 @@ export function Hero() {
             onChange={(e) => setUrl(e.target.value)}
             placeholder={tHome('repoInputPlaceholder')}
             disabled={addRepo.isPending}
-            className="h-12 text-base"
+            className="h-12 text-base shadow-xs"
           />
 
           <div
@@ -100,7 +110,7 @@ export function Hero() {
             type="submit"
             size="lg"
             disabled={addRepo.isPending}
-            className="h-12 gap-2 self-center px-10"
+            className="btn-sheen h-12 gap-2 self-center px-10"
           >
             {tHome('analyze')}
             <ArrowRightIcon className="size-4" />
@@ -124,20 +134,30 @@ function ModeCard({
   hint: string;
   disabled: boolean;
 }) {
+  // ModeCard 是按钮形态，复用 .floating-card 浮起 + spotlight 体验
+  // 鼠标位置写入 --mx / --my 供 ::after 消费
+  const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const mx = ((e.clientX - rect.left) / rect.width) * 100;
+    const my = ((e.clientY - rect.top) / rect.height) * 100;
+    e.currentTarget.style.setProperty('--mx', `${mx}%`);
+    e.currentTarget.style.setProperty('--my', `${my}%`);
+  };
+
   return (
     <button
       type="button"
       role="radio"
       aria-checked={selected}
       onClick={onSelect}
+      onMouseMove={handleMouseMove}
       disabled={disabled}
       className={cn(
-        'group relative flex flex-col gap-2 rounded-lg border bg-card p-4 text-left transition-all',
-        'hover:border-primary/40 hover:shadow-sm',
+        'floating-card group relative flex flex-col gap-2 rounded-lg border bg-card p-4 text-left',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
         selected
-          ? 'border-primary bg-primary/5 ring-1 ring-primary/30'
-          : 'border-border',
+          ? 'border-primary/60 bg-primary/[0.04] ring-1 ring-primary/30'
+          : 'border-border/60',
         disabled && 'cursor-not-allowed opacity-60',
       )}
     >

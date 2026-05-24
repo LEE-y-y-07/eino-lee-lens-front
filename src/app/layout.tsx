@@ -22,6 +22,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       className={cn(sans.variable, mono.variable, 'h-full antialiased')}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        {/* 全站氛围背景层：网格 + 顶部/底部柔和光晕。fixed 定位、z-index: -1，不影响交互 */}
+        <div className="bg-canvas" aria-hidden />
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

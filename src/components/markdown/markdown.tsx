@@ -4,10 +4,11 @@ import { CodeBlock } from '@/components/markdown/code-block';
 import { Mermaid } from '@/components/markdown/mermaid';
 import { documentApi } from '@/lib/api';
 import { cn } from '@/lib/utils';
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { type Options } from 'react-markdown';
 import rehypeHighlight from 'rehype-highlight';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
+import { useMemo } from 'react';
 
 interface MarkdownProps {
   content: string;
@@ -20,14 +21,22 @@ interface MarkdownProps {
 }
 
 export function Markdown({ content, className, docId }: MarkdownProps) {
+  // 仅当内容含代码块时才启用代码高亮 pass，纯文字文档跳过高亮处理开销。
+  // 注意：rehype-highlight 为静态依赖，这里只省运行时处理，不减小打包体积。
+  const rehypePlugins = useMemo<Options['rehypePlugins']>(() => {
+    if (content.includes('```') || content.includes('~~~')) {
+      return [
+        rehypeSlug,
+        [rehypeHighlight, { detect: true, ignoreMissing: true }],
+      ];
+    }
+    return [rehypeSlug];
+  }, [content]);
   return (
     <div className={cn('markdown-body', className)}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[
-          rehypeSlug,
-          [rehypeHighlight, { detect: true, ignoreMissing: true }],
-        ]}
+        rehypePlugins={rehypePlugins}
         components={{
           pre({ children, ...props }) {
             return <CodeBlock {...props}>{children}</CodeBlock>;

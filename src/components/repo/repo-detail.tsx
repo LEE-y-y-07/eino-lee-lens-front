@@ -17,20 +17,26 @@ export function RepoDetail({ id }: { id: number }) {
   const tRepo = useTranslations('Repo');
   const tCommon = useTranslations('Common');
 
+  // 仓库进入终态（completed/error）后停止轮询，避免停留页面时持续空转刷新。
   const repoQ = useQuery({
     queryKey: ['repository', id],
     queryFn: () => repositoryApi.get(id),
-    refetchInterval: 3000,
+    refetchInterval: (q) => {
+      const s = q.state.data?.status;
+      return s === 'completed' || s === 'error' ? false : 3000;
+    },
   });
+  const settled =
+    repoQ.data?.status === 'completed' || repoQ.data?.status === 'error';
   const tasksQ = useQuery({
     queryKey: ['tasks', id],
     queryFn: () => taskApi.getByRepository(id),
-    refetchInterval: 3000,
+    refetchInterval: settled ? false : 3000,
   });
   const docsQ = useQuery({
     queryKey: ['documents', id],
     queryFn: () => documentApi.getByRepository(id),
-    refetchInterval: 5000,
+    refetchInterval: settled ? false : 5000,
   });
 
   if (repoQ.isError) {

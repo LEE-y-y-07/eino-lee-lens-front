@@ -14,9 +14,9 @@ import {
   Loader2Icon,
   WrenchIcon,
 } from 'lucide-react';
-import { useState } from 'react';
+import { memo, useState } from 'react';
 
-export function ToolCallItem({ call }: { call: ToolCall }) {
+function ToolCallItemInner({ call }: { call: ToolCall }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -56,6 +56,9 @@ export function ToolCallItem({ call }: { call: ToolCall }) {
     </Collapsible>
   );
 }
+
+// memo：流式输出时大量工具调用项并存，未变化的项不应随消息更新整体重渲染。
+export const ToolCallItem = memo(ToolCallItemInner);
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (

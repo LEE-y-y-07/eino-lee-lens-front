@@ -1,7 +1,7 @@
 'use client';
 
 import { Link, usePathname } from '@/i18n/navigation';
-import { documentApi } from '@/lib/api';
+import { documentApi, repositoryApi } from '@/lib/api';
 import { cn } from '@/lib/utils';
 import { useQuery } from '@tanstack/react-query';
 import { FileTextIcon, FolderIcon, LayoutListIcon } from 'lucide-react';
@@ -57,10 +57,18 @@ function buildTree(
 
 export function DocToc({ repoId, activeDocId, activeIndex }: DocTocProps) {
   const t = useTranslations('Repo');
+  // 复用 ['repository', repoId] 缓存判断生成是否完毕；完成后停止 TOC 轮询。
+  const repoQ = useQuery({
+    queryKey: ['repository', repoId],
+    queryFn: () => repositoryApi.get(repoId),
+    staleTime: 30_000,
+  });
+  const settled =
+    repoQ.data?.status === 'completed' || repoQ.data?.status === 'error';
   const query = useQuery({
     queryKey: ['documents', repoId],
     queryFn: () => documentApi.getByRepository(repoId),
-    refetchInterval: 5000,
+    refetchInterval: settled ? false : 5000,
   });
 
   const tree = useMemo(() => {

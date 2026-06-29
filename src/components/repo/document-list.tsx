@@ -7,6 +7,7 @@ import { Link } from '@/i18n/navigation';
 import type { Document } from '@/lib/types';
 import { FileTextIcon, FolderOpenIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useMemo } from 'react';
 
 export function DocumentList({
   repoId,
@@ -18,7 +19,13 @@ export function DocumentList({
   loading: boolean;
 }) {
   const tRepo = useTranslations('Repo');
-  const items = (documents ?? []).filter((d) => d.is_latest);
+  const items = useMemo(
+    () =>
+      (documents ?? [])
+        .filter((d) => d.is_latest)
+        .sort((a, b) => a.sort_order - b.sort_order),
+    [documents]
+  );
 
   return (
     <Card>
@@ -48,9 +55,7 @@ export function DocumentList({
         )}
         {!loading && items.length > 0 && (
           <ul className="divide-y">
-            {items
-              .sort((a, b) => a.sort_order - b.sort_order)
-              .map((doc) => (
+            {items.map((doc) => (
                 <li key={doc.id}>
                   <Link
                     href={`/repo/${repoId}/doc/${doc.id}`}

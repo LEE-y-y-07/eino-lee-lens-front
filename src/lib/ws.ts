@@ -1,3 +1,5 @@
+import { getToken } from './auth';
+
 /**
  * 计算后端 WebSocket URL。
  *
@@ -33,5 +35,8 @@ export function wsBase(): string {
 }
 
 export function chatStreamUrl(repoId: number, sessionId: string): string {
-  return `${wsBase()}/api/repositories/${repoId}/chat/sessions/${sessionId}/stream`;
+  const url = `${wsBase()}/api/repositories/${repoId}/chat/sessions/${sessionId}/stream`;
+  // WebSocket 握手不便设置自定义头，令牌通过 query 参数传递（后端 ?token= 兼容）。
+  const token = getToken();
+  return token ? `${url}?token=${encodeURIComponent(token)}` : url;
 }

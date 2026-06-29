@@ -27,12 +27,15 @@ import type {
   TokenUsageEnvelope,
   UserRequestListResponse,
 } from './types';
+import { getToken } from './auth';
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const token = getToken();
   const res = await fetch(path, {
     ...init,
     headers: {
       'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(init?.headers || {}),
     },
   });

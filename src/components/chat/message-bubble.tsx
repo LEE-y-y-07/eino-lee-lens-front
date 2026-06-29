@@ -12,6 +12,7 @@ import type { ChatMessage } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { BotIcon, ChevronRightIcon, Loader2Icon, UserIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { memo, useMemo } from 'react';
 
 // splitThinkingFinal 把 chat_assistant agent 输出的 <thinking>...</thinking><final>...</final>
 // 拆成两段:思考过程 + 最终回答。两个标签都未必出现 —— 模型有时会忘记套标签直接出 markdown。
@@ -49,7 +50,7 @@ function splitThinkingFinal(content: string): { thinking: string; final: string 
   return { thinking, final };
 }
 
-export function MessageBubble({
+function MessageBubbleInner({
   message,
   isLastAssistant,
   readOnly,
@@ -63,6 +64,12 @@ export function MessageBubble({
   const isUser = message.role === 'user';
   const isAssistant = message.role === 'assistant';
   const tChat = useTranslations('Chat');
+
+  // 思考/最终回答拆分用 useMemo 缓存；放在任何 return 之前以遵守 Hooks 规则。
+  const { thinking, final } = useMemo(
+    () => splitThinkingFinal(message.content || ''),
+    [message.content]
+  );
 
   if (isUser) {
     return (
@@ -90,8 +97,6 @@ export function MessageBubble({
       </div>
     );
   }
-
-  const { thinking, final } = splitThinkingFinal(message.content || '');
 
   return (
     <div className="flex justify-start">
@@ -172,3 +177,7 @@ export function MessageBubble({
     </div>
   );
 }
+
+// memo：长对话流式输出时，未变化的历史消息不应随列表整体重渲染（含 Markdown 开销）。
+// onRetry(chat.retry) 已是 useCallback，message 引用对未变消息保持稳定，默认浅比较即可生效。
+export const MessageBubble = memo(MessageBubbleInner);

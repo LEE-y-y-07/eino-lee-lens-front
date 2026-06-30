@@ -7,6 +7,7 @@ import {
 } from '@/components/ui/popover';
 import { Button } from '@/components/ui/button';
 import { documentApi } from '@/lib/api';
+import { cn } from '@/lib/utils';
 import { useQuery } from '@tanstack/react-query';
 import { CoinsIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -66,7 +67,7 @@ function Row({
   return (
     <>
       <dt className="text-muted-foreground">{label}</dt>
-      <dd className={`text-right tabular-nums ${bold ? 'font-semibold' : ''}`}>
+      <dd className={cn('text-right tabular-nums', bold && 'font-semibold')}>
         {typeof value === 'number' ? value.toLocaleString() : value || '—'}
       </dd>
     </>

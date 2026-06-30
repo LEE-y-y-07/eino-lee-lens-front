@@ -102,7 +102,6 @@ export function RecentRepos() {
                 key={repo.id}
                 repo={repo}
                 index={i + 2}
-                labelBranch={tEd('branch')}
                 statusLabel={tRepo(`status_${repo.status}` as 'status_pending')}
               />
             ))}
@@ -211,12 +210,10 @@ function FeaturedRepo({
 function RepoListItem({
   repo,
   index,
-  labelBranch,
   statusLabel,
 }: {
   repo: Repository;
   index: number;
-  labelBranch: string;
   statusLabel: string;
 }) {
   const tone = statusToTone[repo.status];
@@ -271,7 +268,6 @@ function RepoListItem({
             </>
           )}
           <span className="text-primary inline-flex items-center gap-1 font-medium">
-            {labelBranch === '' ? '' : null}
             <ArrowUpRightIcon className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
         </div>

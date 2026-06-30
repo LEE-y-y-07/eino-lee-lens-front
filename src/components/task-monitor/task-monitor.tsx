@@ -59,7 +59,15 @@ export function TaskMonitor() {
   const q = useQuery({
     queryKey: ['task-monitor'],
     queryFn: () => taskApi.monitor(),
-    refetchInterval: 3000,
+    // 有活跃/排队任务时 3s 快轮询；空闲时降到 15s，既不空打接口又能及时发现新任务
+    refetchInterval: (query) => {
+      const d = query.state.data;
+      const pending =
+        (d?.active_tasks?.length ?? 0) +
+        (d?.queue_status?.queue_length ?? 0) +
+        (d?.queue_status?.priority_length ?? 0);
+      return pending > 0 ? 3000 : 15000;
+    },
   });
 
   const cancel = useMutation({

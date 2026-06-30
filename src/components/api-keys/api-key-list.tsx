@@ -26,6 +26,7 @@ import {
 } from '@/components/ui/table';
 import { apiKeyApi } from '@/lib/api';
 import type { APIKey } from '@/lib/types';
+import { cn } from '@/lib/utils';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   CheckCircle2Icon,
@@ -268,14 +269,14 @@ function StatCard({
           <span>{title}</span>
         </div>
         <div
-          className={
-            'mt-2 text-2xl font-semibold tabular-nums ' +
-            (tone === 'emerald'
+          className={cn(
+            'mt-2 text-2xl font-semibold tabular-nums',
+            tone === 'emerald'
               ? 'text-emerald-600 dark:text-emerald-400'
               : tone === 'red'
                 ? 'text-red-600 dark:text-red-400'
-                : '')
-          }
+                : '',
+          )}
         >
           {value}
         </div>
